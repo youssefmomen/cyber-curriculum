@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منهج الأمن السيبراني — دروس بالعربي من الصفر</title>
+<meta name="description" content="منهج الأمن السيبراني بالعربي: الشبكات، لينكس، وأساسيات الأمن — دروس مرقّمة بشرح مبسّط وأمثلة وأسئلة، مع متابعة التقدم.">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b1220'/><path d='M50 20l24 9v18c0 16-10 27-24 33-14-6-24-17-24-33V29z' fill='%235eead4'/></svg>">
+<style>
+  :root{
+    --bg:#0b1220; --bg2:#0e1729; --card:#121d33; --card2:#16233c;
+    --line:#22304d; --txt:#e8eefc; --muted:#9aa8c4;
+    --accent:#5eead4; --accent2:#a3e635; --warn:#fbbf24; --bad:#fb7185;
+    --shadow:0 10px 30px rgba(0,0,0,.35); --radius:16px;
+  }
+  html[data-theme="light"]{
+    --bg:#f4f6fa; --bg2:#eef1f7; --card:#ffffff; --card2:#f7f9fc;
+    --line:#dde3ee; --txt:#0f172a; --muted:#5b6b86;
+    --accent:#0d9488; --accent2:#4d7c0f; --warn:#b45309; --bad:#be123c;
+    --shadow:0 8px 24px rgba(15,23,42,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(900px 500px at 90% -10%, rgba(94,234,212,.10), transparent 60%),
+      radial-gradient(700px 400px at 0% 0%, rgba(163,230,53,.07), transparent 60%),
+      var(--bg);
+    color:var(--txt);
+    font-family:"Segoe UI","Tahoma","Noto Kufi Arabic","Cairo",system-ui,-apple-system,sans-serif;
+    line-height:1.9; -webkit-font-smoothing:antialiased;
+    padding-bottom:40px;
+  }
+  a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:780px;margin:0 auto;padding:0 16px}
+
+  /* top bar */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .in{max-width:780px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+  .brand{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;color:var(--txt)}
+  .brand .shield{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--accent2));flex:0 0 auto}
+  .top-prog{margin-inline-start:auto;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .top-prog .bar{width:74px;height:7px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:hidden}
+  .top-prog .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+  .theme-btn{background:var(--card);border:1px solid var(--line);color:var(--txt);font:inherit;font-size:12px;padding:5px 10px;border-radius:99px;cursor:pointer}
+  .theme-btn:hover{border-color:var(--accent)}
+
+  /* hero */
+  .hero{padding:26px 0 10px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--accent);border:1px solid var(--line);background:var(--card);padding:5px 11px;border-radius:99px}
+  .kicker i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+  h1{font-size:clamp(26px,6.6vw,38px);line-height:1.35;margin:16px 0 8px;letter-spacing:-.2px}
+  h1 span{color:var(--accent)}
+  .lead{color:var(--muted);font-size:15.5px;margin:0;max-width:62ch}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--muted)}
+  .stat b{display:block;font-size:19px;color:var(--txt);line-height:1.4}
+
+  /* unit cards */
+  .units{margin-top:22px;display:grid;gap:14px}
+  .unit-card{
+    display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 18px;box-shadow:var(--shadow);color:var(--txt);
+  }
+  .unit-card:hover{border-color:var(--accent)}
+  .unit-card .uhead{display:flex;align-items:flex-start;gap:12px}
+  .unum{flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:17px;color:#062018;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+  .unit-card h2{font-size:19px;margin:0;line-height:1.4}
+  .unit-card .umeta{font-size:13px;color:var(--muted);margin:2px 0 0}
+  .unit-card p.desc{font-size:14px;color:var(--muted);margin:10px 0 0}
+  .ubar{margin-top:12px;height:7px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:hidden}
+  .ubar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+
+  /* lesson list */
+  .crumbs{font-size:13px;color:var(--muted);margin:22px 0 6px}
+  .crumbs a{color:var(--muted)}
+  .crumbs a:hover{color:var(--accent)}
+  h2.page{font-size:clamp(22px,5.6vw,28px);margin:6px 0 4px}
+  .page-desc{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+  .lesson-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+  .lesson-row{
+    display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:12px 14px;color:var(--txt);
+  }
+  .lesson-row:hover{border-color:var(--accent)}
+  .lesson-row .ln{flex:0 0 auto;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:13px;background:var(--card2);border:1px solid var(--line);color:var(--muted)}
+  .lesson-row.done .ln{background:var(--accent);border-color:var(--accent);color:#062018;font-weight:700}
+  .lesson-row .lt{flex:1;font-size:15px}
+  .lesson-row .lm{font-size:12px;color:var(--muted);white-space:nowrap}
+  .lesson-row.done .lt{color:var(--muted)}
+
+  /* lesson article */
+  .lesson-head{margin:20px 0 6px}
+  .lesson-head .tag{font-size:12px;color:var(--accent);border:1px solid var(--line);background:var(--card);border-radius:99px;padding:3px 10px;display:inline-block;margin-bottom:10px}
+  .lesson-head h1{font-size:clamp(23px,5.8vw,30px);margin:0 0 6px}
+  .lesson-head .lm{font-size:13px;color:var(--muted)}
+  article{font-size:16.5px;line-height:2}
+  article p{margin:0 0 14px}
+  article h3{font-size:19px;margin:26px 0 8px;color:var(--txt);border-inline-start:3px solid var(--accent);padding-inline-start:10px}
+  article ul,article ol{margin:0 0 14px;padding-inline-start:22px}
+  article li{margin:6px 0}
+  article b{color:var(--txt)}
+  article code{background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;display:inline-block}
+  pre{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow-x:auto;direction:ltr;text-align:left;margin:0 0 16px}
+  pre code{background:none;border:0;padding:0;font-size:13.5px;line-height:1.7;display:block}
+  .tbl{overflow-x:auto;margin:0 0 16px;border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:340px}
+  th,td{padding:9px 12px;text-align:start;border-bottom:1px solid var(--line)}
+  th{background:var(--card2);font-size:13.5px;color:var(--txt);font-weight:600}
+  tr:last-child td{border-bottom:0}
+  td{color:var(--muted)}
+  td b,td strong{color:var(--txt)}
+
+  .box{border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:15px;border:1px solid var(--line)}
+  .box .bt{font-weight:700;font-size:13.5px;display:block;margin-bottom:4px}
+  .box.ex{background:linear-gradient(180deg, rgba(94,234,212,.10), rgba(94,234,212,.04));border-color:rgba(94,234,212,.35)}
+  .box.ex .bt{color:var(--accent)}
+  .box.tip{background:linear-gradient(180deg, rgba(163,230,53,.10), rgba(163,230,53,.03));border-color:rgba(163,230,53,.35)}
+  .box.tip .bt{color:var(--accent2)}
+  .box.note{background:var(--card2)}
+  .box.note .bt{color:var(--warn)}
+  .box p:last-child{margin-bottom:0}
+
+  /* quiz */
+  .quiz-wrap{margin-top:30px;border-top:1px dashed var(--line);padding-top:18px}
+  .quiz-wrap h3{font-size:19px;margin:0 0 4px;border:0;padding:0}
+  .quiz-wrap .qsub{font-size:13.5px;color:var(--muted);margin:0 0 16px}
+  .quiz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+  .quiz .q{font-size:15.5px;margin:0 0 12px;font-weight:600}
+  .opts{display:grid;gap:8px}
+  .opt{
+    text-align:start;font:inherit;font-size:14.5px;color:var(--txt);
+    background:var(--card2);border:1px solid var(--line);border-radius:10px;
+    padding:9px 12px;cursor:pointer;transition:border-color .15s,background .15s;
+  }
+  .opt:hover:not(:disabled){border-color:var(--accent)}
+  .opt:disabled{cursor:default;opacity:.85}
+  .opt.right{border-color:var(--accent);background:rgba(94,234,212,.14);color:var(--txt);opacity:1}
+  .opt.wrong{border-color:var(--bad);background:rgba(251,113,133,.12);opacity:1}
+  .fb{font-size:14px;color:var(--muted);margin-top:10px;display:none}
+  .fb.show{display:block}
+  .fb b{color:var(--accent)}
+  .fb.bad b{color:var(--bad)}
+
+  /* lesson footer */
+  .done-bar{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:22px 0 0;
+  }
+  .done-bar .txt{flex:1;font-size:14px;color:var(--muted);min-width:180px}
+  .btn{
+    font:inherit;font-size:14.5px;font-weight:600;border-radius:10px;padding:10px 18px;cursor:pointer;
+    border:1px solid var(--line);background:var(--card2);color:var(--txt);
+  }
+  .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:0;color:#062018}
+  .btn.primary.on{background:var(--card2);color:var(--accent);border:1px solid var(--accent)}
+  .btn:hover{border-color:var(--accent)}
+  .lesson-nav{display:flex;justify-content:space-between;gap:10px;margin:16px 0 0}
+  .lesson-nav a{
+    flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:12px 14px;color:var(--txt);font-size:14px;
+  }
+  .lesson-nav a:hover{border-color:var(--accent)}
+  .lesson-nav a small{display:block;color:var(--muted);font-size:12px;margin-bottom:2px}
+  .lesson-nav a.next{text-align:end}
+  .lesson-nav a.empty{visibility:hidden}
+
+  footer{margin-top:32px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:12.5px}
+  .foot-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .reset{background:transparent;border:1px solid var(--line);color:var(--muted);font:inherit;font-size:12.5px;padding:5px 11px;border-radius:99px;cursor:pointer}
+  .reset:hover{border-color:var(--warn);color:var(--warn)}
+
+  @media(max-width:420px){
+    article{font-size:16px;line-height:1.95}
+    .lesson-row .lm{display:none}
+    .top-prog .bar{width:52px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="in">
+    <a class="brand" href="#/"><span class="shield"></span> منهج الأمن السيبراني</a>
+    <div class="top-prog">
+      <span id="topPct">0%</span>
+      <span class="bar"><i id="topBar"></i></span>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button">نهاري</button>
+  </div>
+</div>
+
+<div class="wrap" id="app"></div>
+
+<script>
+const UNITS = [
+{
+  id:'net',
+  title:'الشبكات',
+  subtitle:'٩ دروس · الأساس اللي كل حاجة بعده مبنية عليه',
+  desc:'من «إيه هي الشبكة» لحد عناوين IP وتقسيم الشبكات و DNS و HTTP. لو الوحدة دي اترست كويس، اللي بعدها هيبقى سهل.',
+  lessons:[
+  {
+    id:'net-1',
+    title:'الشبكة يعني إيه؟',
+    minutes:10,
+    blocks:[
+      {p:'الشبكة هي جهازين أو أكتر متوصلين ببعض عشان يتبادلوا بيانات. أبسط شبكة في الدنيا هي موبايلك متوصل بالراوتر بتاع البيت: اتصال واحد، وممكن عليه تفتح كل الإنترنت.'},
+      {h:'ليه بنحتاج شبكات؟'},
+      {ul:[
+        'مشاركة الملفات والطابعة بين الأجهزة من غير فلاشة',
+        'الوصول لخدمات بعيدة: المواقع، البريد، يوتيوب',
+        'سيرفرات بتقدّم خدمة لعشرات أو ملايين المستخدمين في نفس الوقت',
+        'التحكم في الأجهزة عن بعد، وده أساس أي إدارة أنظمة'
+      ]},
+      {h:'أنواع الشبكات حسب الحجم'},
+      {table:{head:['النوع','المدى','مثال'],rows:[
+        ['PAN','حوالين شخص واحد','بلوتوث بين الموبايل والسماعة'],
+        ['LAN','مبنى أو بيت','شبكة البيت أو شبكة مدرسة'],
+        ['MAN','مدينة','شبكة شركة ليها فروع في نفس المحافظة'],
+        ['WAN','دول وقارات','الإنترنت نفسه، أو شبكة بنك بين فروعه']
+      ]}},
+      {p:'الإنترنت مش حاجة سحرية: هو أكبر شبكة WAN في العالم، عبارة عن شبكات صغيرة متوصلة ببعض عن طريق راوترات.'},
+      {h:'العميل والسيرفر'},
+      {p:'في أي اتصال، فيه طرف بيطلب وطرف بيقدّم. <b>العميل</b> (Client) هو الجهاز اللي بيبعت طلب، و<b>السيرفر</b> (Server) هو الجهاز اللي بيرد بالخدمة. المتصفح بتاعك عميل، وسيرفر جوجل سيرفر.'},
+      {ex:{t:'مثال عملي',p:'انت فاتح يوتيوب: المتصفح (عميل) بيبعت طلب للسيرفر بيقول «عايز الصفحة دي». السيرفر بيرد بملفات الصفحة، والمتصفح بيرسمها قدامك. لو النت فصل، الطلب مش بيوصل، فالصفحة مش بتظهر — كل حاجة مبنية على الطلب والرد.'}},
+      {h:'فيه نوع تالت: النظير للنظير'},
+      {p:'في شبكات <b>Peer-to-Peer</b> مفيش سيرفر مركزي: كل جهاز بيبقى عميل وسيرفر في نفس الوقت. زي تطبيقات مشاركة الملفات والتورنت. ميزتها إنها رخيصة، وعيبها إن التحكم والأمان فيها أصعب.'},
+      {tip:'كل حاجة هتتعلمها بعد كده في الأمن — الهجمات والدفاعات — هي في الحقيقة سؤال واحد: مين بيكلم مين، وبإذن مين، وبأي بيانات؟'},
+      {p:'خلاصة الدرس: الشبكة تبادل بيانات بين أجهزة، أنواعها بتتحدد بحجمها، وكل اتصال فيه طالب (عميل) ومقدّم خدمة (سيرفر).'}
+    ],
+    quiz:[
+      {q:'شبكة البيت اللي فيها موبايلك واللابتوب والراوتر بتتصنّف إيه؟',o:['WAN','LAN','PAN','MAN'],a:1,why:'شبكة البيت أو المبنى = LAN (شبكة محلية). الـ PAN أقرب، لكنها محصورة على شخص واحد زي البلوتوث.'},
+      {q:'في اتصال بين متصفحك وسيرفر موقع، مين العميل؟',o:['السيرفر','المتصفح','الراوتر','مزوّد الإنترنت'],a:1,why:'العميل هو الطرف اللي بيطلب. المتصفح بيطلب الصفحة والسيرفر بيرد بيها.'},
+      {q:'الإنترنت نفسه بيتصنّف كأي نوع شبكة؟',o:['LAN','PAN','WAN','شبكة محلية افتراضية'],a:2,why:'الإنترنت أكبر WAN: شبكات محلية كتير متوصلة ببعض على مستوى العالم.'}
+    ]
+  },
+  {
+    id:'net-2',
+    title:'نموذج OSI — سبع طبقات',
+    minutes:14,
+    blocks:[
+      {p:'عشان جهازين مختلفين (ويندوز ولينكس وموبايل وراوتر) يتكلموا، لازم يكون فيه اتفاق على طريقة تقسيم الشغل. نموذج <b>OSI</b> هو الإطار اللي بيقسّم عملية الاتصال لسبع طبقات، كل طبقة مسؤولة عن حاجة واحدة.'},
+      {p:'OSI مش بروتوكول ومش برنامج. هو <b>خريطة</b> بتفهم بيها إيه اللي بيحصل بالظبط لما تفتح موقع، وتعرف كل مشكلة في أي طبقة.'},
+      {h:'الطبقات من فوق لتحت'},
+      {table:{head:['#','الطبقة','شغلها','أمثلة'],rows:[
+        ['7','التطبيقات','البرامج اللي بتستخدم الشبكة','HTTP, DNS, FTP, SMTP'],
+        ['6','التمثيل','تشفير وضغط وتنسيق البيانات','TLS/SSL, JPEG'],
+        ['5','الجلسة','فتح وإدارة وإنهاء المحادثة','إدارة الجلسات'],
+        ['4','النقل','تقسيم البيانات وتسليمها بالترتيب','TCP, UDP'],
+        ['3','الشبكة','عنونة وعمل مسار بين الشبكات','IP, ICMP, الراوتر'],
+        ['2','ربط البيانات','العنونة المحلية داخل الشبكة','MAC, ARP, السويتش'],
+        ['1','الفيزيائية','الكابل والإشارة والواي فاي','Ethernet, الكابلات']
+      ]}},
+      {note:'حفظ الترتيب من تحت لفوق بالإنجليزي: <b>Please Do Not Throw Sausage Pizza Away</b> — Physical, Data link, Network, Transport, Session, Presentation, Application.'},
+      {h:'رحلة طلب واحد بالطبقات'},
+      {ol:[
+        'انت كتبت عنوان الموقع: الطبقة 7 بتجهّز طلب HTTP.',
+        'الطبقة 6 بتشفّر الطلب (TLS) لو الموقع HTTPS.',
+        'الطبقة 4 (TCP) بتقسّم البيانات لحزم وترقّمها.',
+        'الطبقة 3 (IP) بتحدد عنوان المصدر والوجهة.',
+        'الطبقة 2 بتحط عنوان MAC للجهاز التالي على الطريق.',
+        'الطبقة 1 بتحوّل كل ده لإشارة على الكابل أو الواي فاي.'
+      ]},
+      {p:'في الجهاز المستقبل بيحصل العكس بالظبط: الطبقة 1 بتستقبل الإشارة، وتفك الطبقات واحدة واحدة لحد ما المتصفح يستلم الصفحة. كل طبقة بتفك الطبقة اللي فوقها بس.'},
+      {ex:{t:'مثال عملي',p:'لو النت شغال والواي فاي متوصل لكن المواقع مش بتفتح: المشكلة مش في الطبقة 1 (الكابل/الواي فاي شغالين)، غالبًا في الطبقة 3 (عنوان IP أو مسار) أو الطبقة 7 (DNS). التفكير بالطبقات بيوفر عليك ساعات تخبيط.'}},
+      {tip:'المهاجمون بيهجموا على طبقات محددة: التصيّد والمواقع المزيّفة على الطبقة 7، هجمات ARP على الطبقة 2، وهجمات الحجب (DDoS) على الطبقة 3 و4. لما تعرف الطبقة، تعرف إيه الدفاع المناسب.'},
+      {p:'مش محتاج تحفظ الطبقات بالقلب. المهم تعرف مكان كل حاجة، وتستخدم النموذج كأداة تفكير.'}
+    ],
+    quiz:[
+      {q:'البروتوكول TCP بيشتغل في أي طبقة من OSI؟',o:['الطبقة 3 — الشبكة','الطبقة 4 — النقل','الطبقة 7 — التطبيقات','الطبقة 2 — ربط البيانات'],a:1,why:'TCP و UDP هما بروتوكولات طبقة النقل (4): مسؤولين عن تقسيم البيانات وتسليمها.'},
+      {q:'الراوتر بيشتغل أساسًا في أي طبقة؟',o:['الطبقة 1','الطبقة 2','الطبقة 3','الطبقة 7'],a:2,why:'الراوتر بيوجّه الحزم بناءً على عناوين IP، وده شغل طبقة الشبكة (3). السويتش في الطبقة 2.'},
+      {q:'فشل في تحديد مسار الحزم بين شبكتين يكون في أنهي طبقة؟',o:['الطبقة 2','الطبقة 3','الطبقة 5','الطبقة 6'],a:1,why:'التوجيه بين الشبكات (Routing) شغل طبقة الشبكة (3) وعناوين IP.'},
+      {q:'إيه اللي بيحصل في الطبقة 6؟',o:['تقسيم البيانات لحزم','التشفير والضغط','تحديد عنوان MAC','بث الإشارة على الكابل'],a:1,why:'طبقة التمثيل (Presentation) مسؤولة عن تشفير البيانات وضغطها وتنسيقها قبل النقل.'}
+    ]
+  },
+  {
+    id:'net-3',
+    title:'حزمة TCP/IP',
+    minutes:13,
+    blocks:[
+      {p:'OSI نموذج للفهم، لكن الإنترنت شغال فعليًا بنموذج تاني أبسط: <b>حزمة TCP/IP</b> بأربع طبقات. الاتنين بيوصفوا نفس العملية، بس TCP/IP هي اللي مطبّقة في كل جهاز على الأرض.'},
+      {table:{head:['TCP/IP','يقابل في OSI','أمثلة'],rows:[
+        ['التطبيقات','5 + 6 + 7','HTTP, DNS, SSH, SMTP'],
+        ['النقل','4','TCP, UDP'],
+        ['الإنترنت','3','IP, ICMP'],
+        ['الوصول للشبكة','1 + 2','Ethernet, الواي فاي, MAC']
+      ]}},
+      {h:'TCP و UDP: الفرق اللي بيسألوا عليه دايمًا'},
+      {table:{head:['','TCP','UDP'],rows:[
+        ['الاتصال','بيعمل اتصال أول (Handshake)','بيبعت على طول'],
+        ['الموثوقية','بيضمن الوصول وبيرتب وبيعيد الإرسال','مفيش ضمان، الحزم ممكن تضيع'],
+        ['السرعة','أبطأ شوية','أسرع وأخف'],
+        ['استخدامه','الويب، SSH، البريد، نقل الملفات','DNS، الفيديو والمكالمات، الألعاب']
+      ]}},
+      {h:'إزاي TCP بيبدأ الاتصال'},
+      {p:'قبل أي بيانات، بيحصل ما يعرف بـ <b>Three-way handshake</b>:'},
+      {ol:['العميل يبعت SYN (عايز أبدأ).','السيرفر يرد SYN-ACK (موافق، وده رقمي).','العميل يرد ACK (تمام، يلا بينا).']},
+      {p:'بعد كده البيانات بتبدأ تتبعت، وكل حزمة ليها رقم تسلسلي، فأي حزمة تضيع بتتبعت تاني.'},
+      {ex:{t:'مثال عملي',p:'لما بتحمّل ملف كبير ونتك بيقطع لحظة، التحميل بيكمل من مكانه — ده TCP بيعيد إرسال اللي ضاع. لكن مكالمة فيديو بتبقى ساعات بتتقطع صوتها وما بتوقفش خالص — لأنها UDP: ضياع حزمة صغيرة أفضل من تأخير المكالمة كلها.'}},
+      {note:'TCP بيستخدم أعلام (Flags) في تحليل الشبكة: SYN لبداية الاتصال، ACK للتأكيد، FIN لإغلاق الاتصال، RST لإلغاء مفاجئ. أدوات مثل Wireshark بتوريك الأعلام دي.'},
+      {tip:'معرفة TCP و UDP هي مفتاح فهم المنافذ (Ports) والجدار الناري. قاعدة نارية بتسمح بـ TCP 443 بس مش معناها إن UDP 443 مفتوح. الاتنين حاجتين مختلفين.'}
+    ],
+    quiz:[
+      {q:'مكالمة صوتية على الإنترنت بتستخدم غالبًا أنهي بروتوكول نقل؟',o:['TCP','UDP','HTTP','ARP'],a:1,why:'الصوت والفيديو بيستخدموا UDP: التأخير أهم من ضمان وصول كل حزمة.'},
+      {q:'ترتيب رسائل بداية اتصال TCP إيه؟',o:['ACK ثم SYN ثم SYN-ACK','SYN ثم SYN-ACK ثم ACK','SYN ثم ACK','FIN ثم ACK'],a:1,why:'العميل يبدأ بـ SYN، السيرفر يرد SYN-ACK، والعميل يختم بـ ACK. ده الـ Three-way handshake.'},
+      {q:'طبقة «الإنترنت» في TCP/IP مسؤولة عن إيه؟',o:['تشفير البيانات','تقسيم البيانات','عنونة الأجهزة وعمل المسار (IP)','عرض الصفحات'],a:2,why:'طبقة الإنترنت = IP: عناوين منطقية وتوجيه الحزم بين الشبكات.'}
+    ]
+  },
+  {
+    id:'net-4',
+    title:'عناوين IP',
+    minutes:14,
+    blocks:[
+      {p:'كل جهاز على الشبكة محتاج عنوان عشان حد يعرف يوصله: <b>عنوان IP</b>. هو عنوان منطقي (بيتغيّر) ومختلف عن عنوان MAC اللي هو عنوان فيزيائي ثابت على كرت الشبكة.'},
+      {h:'IPv4'},
+      {p:'عنوان IPv4 = 32 بت، بيتكتب كأربع أرقام من 0 لـ 255 مفصولة بنقط: <code>192.168.1.10</code>. العنوان بيتقسّم لجزء شبكة وجزء جهاز، والقناع (Subnet mask) هو اللي بيحدد التقسيم ده.'},
+      {h:'أنواع العناوين اللي لازم تعرفها'},
+      {table:{head:['النوع','المدى','بيستخدم فين'],rows:[
+        ['خاص (Private)','10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16','جوه شبكات البيت والشركات'],
+        ['عام (Public)','أي عنوان تاني','على الإنترنت'],
+        ['محلي (Loopback)','127.0.0.1','الجهاز بيكلم نفسه'],
+        ['تلقائي (APIPA)','169.254.x.x','لما الجهاز مايلاقيش DHCP']
+      ]}},
+      {p:'العناوين الخاصة مش بتظهر على الإنترنت. الراوتر بتاعك عنده عنوان عام واحد، وكل أجهزة البيت ليها عناوين خاصة، والراوتر بيترجم بينهم — العملية دي اسمها <b>NAT</b>.'},
+      {h:'IPv6'},
+      {p:'عناوين IPv4 خلصت (٤.٣ مليار عنوان بس). الحل كان IPv6: 128 بت، بيتكتب بالنظام الست عشري: <code>2001:db8::1</code>. الفكرة نفسها، بس مساحة عناوين هائلة، وفيه تحسينات في التوجيه والأمان.'},
+      {ex:{t:'مثال عملي',p:'افتح الطرفية واكتب <code>ip a</code> على لينكس أو <code>ipconfig</code> على ويندوز. هتلاقي عنوانك الخاص (192.168.x.x غالبًا) والقناع والعنوان الافتراضي (Gateway) اللي هو الراوتر. لو لقيت 169.254 اعرف على طول إن الجهاز مش لاقي DHCP.'}},
+      {tip:'العنوان الخاص مش سر ولا حماية بحد ذاته — هو بس غير قابل للتوجيه على الإنترنت. جهازك جوه البيت لسه ممكن يتّهاجم من جهاز تاني على نفس الشبكة.'}
+    ],
+    quiz:[
+      {q:'أنهي عنوان من دول عنوان خاص (Private)؟',o:['8.8.8.8','192.168.1.5','172.32.0.1','127.0.0.1'],a:1,why:'192.168.0.0/16 من نطاقات العناوين الخاصة. 172.32 خارج نطاق 172.16–172.31، و127 محلي، و8.8.8.8 عام.'},
+      {q:'جهازك بياخد عنوان 169.254.10.20. ده معناه إيه؟',o:['متصل بالإنترنت تمام','مش لاقي سيرفر DHCP','عنده IPv6','السيرفر شغال'],a:1,why:'عناوين 169.254 (APIPA) بتظهر لما الجهاز يفشل في الحصول على عنوان من DHCP.'},
+      {q:'كام بت في عنوان IPv6؟',o:['32','64','128','256'],a:2,why:'IPv6 طوله 128 بت مقابل 32 بت في IPv4.'},
+      {q:'NAT بيعمل إيه؟',o:['بيشفّر الاتصال','بيترجم عناوين خاصة لعنوان عام والعكس','بيوزّع عناوين تلقائيًا','بيحوّل الأسماء لعناوين'],a:1,why:'NAT على الراوتر بيخلي أجهزة الشبكة الداخلية تشارك عنوان عام واحد للخروج للإنترنت.'}
+    ]
+  },
+  {
+    id:'net-5',
+    title:'تقسيم الشبكات — Subnetting',
+    minutes:16,
+    blocks:[
+      {p:'تقسيم الشبكات (Subnetting) هو إنك تاخد شبكة كبيرة وتقسّمها لشبكات أصغر. ده مش تمرين رياضة: هو اللي بيحدد حجم كل شبكة، وكام جهاز تشيل، وفين حدود البث.'},
+      {h:'القناع (Subnet mask)'},
+      {p:'القناع بيفصل عنوان IP لجزء شبكة وجزء جهاز. لو القناع <code>255.255.255.0</code>، معناه أول ٢٤ بت للشبكة والباقي (٨ بت) للجهاز. بيتكتب كمان بالشكل <code>/24</code>.'},
+      {table:{head:['الرمز','القناع','عدد الأجهزة المتاحة'],rows:[
+        ['/24','255.255.255.0','254'],
+        ['/25','255.255.255.128','126'],
+        ['/26','255.255.255.192','62'],
+        ['/27','255.255.255.224','30'],
+        ['/28','255.255.255.240','14'],
+        ['/30','255.255.255.252','2 (لينك بين راوترين)']
+      ]}},
+      {p:'المعادلة: عدد الأجهزة = ٢ مرفوع لعدد بتات الجهاز، ناقص ٢ (عنوان الشبكة وعنوان البث مش بينفعوا لأجهزة).'},
+      {h:'مثال محسوب خطوة بخطوة'},
+      {p:'شبكة <code>192.168.1.0/26</code>:'},
+      {ul:[
+        'بتات الجهاز = 32 − 26 = 6، يعني 2^6 = 64 عنوان',
+        'المتاح للأجهزة = 64 − 2 = 62 جهاز',
+        'الشبكة الأولى: من 192.168.1.0 (عنوان الشبكة) لحد 192.168.1.63 (عنوان البث)، والأجهزة من .1 لـ .62',
+        'الشبكة التانية تبدأ من 192.168.1.64 وتنتهي عند .127، وهكذا كل 64 عنوان'
+      ]},
+      {ex:{t:'مثال عملي',p:'شركة عندها 192.168.10.0/24 (254 جهاز) وعايزة تفصل قسم المحاسبة عن قسم المبيعات. بتقسّمها لـ /26: كل قسم ياخد 62 جهاز في شبكة لوحده. الفصل ده بيقلل الزحمة وبيخلي قواعد الجدار الناري أوضح.'}},
+      {note:'أشهر غلطة: العنوان اللي بيبدأ بشبكة معينة (مثل .0) هو عنوان الشبكة نفسه ومش بيتحط لجهاز. نفس الكلام لآخر عنوان (عنوان البث).'},
+      {tip:'في الأمن، التقسيم بيقلل «مجال البث» (Broadcast domain) وبيحصر أي اختراق في نطاق أصغر. لو جهاز اتخترق، وجوده في subnet منفصل بيمنع الانتشار السريع.'}
+    ],
+    quiz:[
+      {q:'كام جهاز متاح في شبكة /27؟',o:['32','30','14','62'],a:1,why:'/27 يعني 5 بتات للجهاز = 32 عنوان، ناقص عنوان الشبكة والبث = 30 جهاز.'},
+      {q:'عنوان 192.168.1.63 في شبكة /26 هو إيه؟',o:['جهاز عادي','عنوان الشبكة','عنوان البث','عنوان عام'],a:2,why:'الشبكة الأولى /26 من .0 لـ .63؛ أول عنوان شبكة وآخر عنوان بث. الأجهزة من .1 لـ .62.'},
+      {q:'قناع /24 بيساوي إيه؟',o:['255.255.0.0','255.255.255.0','255.255.255.128','255.0.0.0'],a:1,why:'/24 = 24 بت للشبكة = 255.255.255.0 = 254 جهاز متاح.'},
+      {q:'أول عنوان في الشبكة (مثل 192.168.1.0) بيتحط لجهاز؟',o:['أيوه عادي','لأ، هو عنوان الشبكة نفسه','بس على الراوتر','بس في IPv6'],a:1,why:'عنوان الشبكة محجوز لتعريف الشبكة نفسها ومش بيتحط لجهاز.'}
+    ]
+  },
+  {
+    id:'net-6',
+    title:'DNS — دفتر تليفونات الإنترنت',
+    minutes:12,
+    blocks:[
+      {p:'الكمبيوتر بيتكلم بالأرقام، واحنا بنفتكر الأسماء. <b>DNS</b> هو الوسيط: بيحوّل الاسم زي <code>google.com</code> لعنوان IP زي <code>142.250.x.x</code>.'},
+      {h:'رحلة الاستعلام'},
+      {ol:[
+        'المتصفح بيسأل الـ DNS resolver (غالبًا عند مزوّد الإنترنت أو 1.1.1.1).',
+        'الـ resolver بيسأل سيرفرات الجذر (Root) عن نطاق .com.',
+        'سيرفر .com بيرجّعه لسيرفرات النطاق المسؤولة عن google.com.',
+        'سيرفر النطاق بيرجّع عنوان IP المطلوب.',
+        'الـ resolver بيحفظ الإجابة مؤقتًا (Cache) عشان مايعيدش السؤال كل مرة.'
+      ]},
+      {h:'أنواع السجلات المهمة'},
+      {table:{head:['السجل','وظيفته'],rows:[
+        ['A','الاسم → عنوان IPv4'],
+        ['AAAA','الاسم → عنوان IPv6'],
+        ['CNAME','اسم مستعار لاسم تاني'],
+        ['MX','سيرفر البريد الخاص بالنطاق'],
+        ['TXT','نصوص للتحقق وسياسات البريد (SPF/DKIM)'],
+        ['NS','سيرفرات النطاق المسؤولة']
+      ]}},
+      {ex:{t:'مثال عملي',p:'على لينكس: <code>nslookup example.com</code> أو <code>dig example.com</code>. هتلاقي الـ IP وسيرفر الـ DNS اللي رد. جرّب كمان <code>dig example.com MX</code> تشوف سيرفرات البريد.'}},
+      {h:'ليه DNS مهم في الأمن؟'},
+      {ul:[
+        'لو الـ DNS اتغيّر عندك (DNS Spoofing)، ممكن تروح لموقع مزيّف بنفس الاسم.',
+        'سجلات DNS بتكشف كتير عن الشركة: سيرفرات البريد، النطاقات الفرعية، أدوات الاستضافة.',
+        'مراقبة استعلامات DNS بتكشف برمجيات خبيثة بتحاول تتصل بسيرفر تحكم.'
+      ]},
+      {tip:'استخدام DNS موثوق (مثل 1.1.1.1 أو 8.8.8.8) بيقلل خطر التلاعب، لكنه مش بديل عن HTTPS. التشفير في الاتصال هو خط الدفاع الأساسي.'}
+    ],
+    quiz:[
+      {q:'وظيفة DNS الأساسية إيه؟',o:['تشفير الاتصال','تحويل أسماء النطاقات لعناوين IP','توزيع عناوين IP تلقائيًا','توجيه الحزم بين الشبكات'],a:1,why:'DNS هو نظام أسماء النطاقات: اسم مقروء → عنوان IP.'},
+      {q:'سجل MX بيخص إيه؟',o:['البريد الإلكتروني','الموقع الرئيسي','الشهادات','التحقق من الملكية'],a:0,why:'MX بيحدد سيرفرات البريد المسؤولة عن استقبال بريد النطاق.'},
+      {q:'رقم DNS المحلي عند الجهاز بيستخدم ليه؟',o:['لتخزين الإجابات مؤقتًا','لتشفير الطلبات','لإدارة المنافذ','لتوزيع العناوين'],a:0,why:'الجهاز بيحفظ إجابات DNS مؤقتًا (Cache) عشان مايسألش كل مرة، وده كمان سبب إن تغيير سجل ممكن يتأخر في الظهور.'}
+    ]
+  },
+  {
+    id:'net-7',
+    title:'HTTP و HTTPS',
+    minutes:13,
+    blocks:[
+      {p:'<b>HTTP</b> هو البروتوكول اللي المتصفح بيستخدمه عشان يطلب صفحات وموارد من السيرفر. بيشتغل على TCP، والمنفذ الافتراضي 80. النسخة المشفّرة <b>HTTPS</b> بتشتغل على 443 مع طبقة تشفير TLS.'},
+      {h:'شكل الطلب والرد'},
+      {p:'الطلب فيه: الميثود (GET/POST)، المسار، الإصدار، الهيدرز (Headers)، وأحيانًا جسم (Body). الرد فيه: كود الحالة، الهيدرز، والجسم (الصفحة أو الملف).'},
+      {code:'GET /index.html HTTP/1.1\nHost: example.com\nUser-Agent: Mozilla/5.0\n\n--- الرد ---\nHTTP/1.1 200 OK\nContent-Type: text/html\n\n<html>...'},
+      {h:'أكواد الحالة اللي بتقابلك'},
+      {table:{head:['الكود','المعنى'],rows:[
+        ['200','تمام، الطلب نجح'],
+        ['301 / 302','انتقال لعنوان تاني'],
+        ['401 / 403','محتاج تسجيل دخول / ممنوع'],
+        ['404','الصفحة مش موجودة'],
+        ['500','خطأ في السيرفر نفسه']
+      ]}},
+      {h:'HTTPS بيحمي إيه بالظبط؟'},
+      {ul:[
+        'التشفير: حد على نفس الشبكة مايقدرش يقرا البيانات (باسورد، كارت، رسايل).',
+        'التحقق من الهوية: الشهادة بتأكد إن السيرفر فعلاً صاحب النطاق.',
+        'السلامة: أي تعديل في البيانات في الطريق بيتم اكتشافه.'
+      ]},
+      {p:'لكن HTTPS <b>مش</b> معناه إن الموقع أمين. موقع مزيّف ممكن ياخد شهادة مجانية ويبقى عنده قفل أخضر. الشهادة بتثبت الهوية، مش النية.'},
+      {ex:{t:'مثال عملي',p:'في المتصفح اضغط F12 وافتح تبويب Network، واعمل تحديث للصفحة. هتشوف كل الطلبات، الميثود، كود الحالة، وحجم كل ملف. ده نفس اللي بيشوفه محلل أمن وهو بيراجع سلوك موقع مشبوه.'}},
+      {note:'HTTP/2 و HTTP/3 بيغيروا شكل النقل (تعدد الطلبات على اتصال واحد، ونقل أسرع فوق UDP في HTTP/3)، لكن المفاهيم — طلب، رد، هيدرز، أكواد حالة — هي هي.'},
+      {tip:'أي فورم بيسألك باسورد على HTTP عادي (بدون S) معناه الباسورد مكشوف على الشبكة. لو شفت كده في أي نظام داخلي، ده ثغرة لازم تتصلح فورًا.'}
+    ],
+    quiz:[
+      {q:'المنفذ الافتراضي لـ HTTPS إيه؟',o:['80','443','22','8080'],a:1,why:'HTTP على 80، وHTTPS على 443 مع تشفير TLS.'},
+      {q:'كود 404 معناه إيه؟',o:['خطأ في السيرفر','ممنوع الدخول','المورد مش موجود','انتقال دائم'],a:2,why:'404 = Not Found: المسار أو الملف المطلوب مش موجود على السيرفر.'},
+      {q:'HTTPS بيحمي من إيه؟',o:['المواقع المزيّفة تمامًا','التنصت وتعديل البيانات في الطريق','فيروسات على جهازك','كل الهجمات'],a:1,why:'HTTPS بيشفّر الاتصال ويتحقق من هوية السيرفر، لكنه مابيمنعش موقع مزيّف عنده شهادة صحيحة، ولا بيحمي جهازك من فيروس.'}
+    ]
+  },
+  {
+    id:'net-8',
+    title:'الراوتر والسويتش والبروتوكولات',
+    minutes:15,
+    blocks:[
+      {p:'الأجهزة اللي بتوصّل الشبكة ببعض مش كلها نفس الحاجة. الفرق بينها بيحدد إيه اللي بيحصل في الشبكة، وكل واحد ليه سطح هجوم مختلف.'},
+      {table:{head:['الجهاز','الطبقة','وظيفته'],rows:[
+        ['الهَب (Hub)','1','بيبعت أي إشارة لكل المنافذ — قديم وغير آمن'],
+        ['السويتش (Switch)','2','بيوصّل أجهزة نفس الشبكة وبيوجّه بالـ MAC'],
+        ['الراوتر (Router)','3','بيوصّل شبكات مختلفة وبيوجّه بالـ IP'],
+        ['نقطة الوصول (AP)','2','بتوصّل الأجهزة بالواي فاي بالشبكة السلكية'],
+        ['الجدار الناري (Firewall)','3–7','بيراقب وبيتحكم في الترافيك حسب قواعد']
+      ]}},
+      {h:'ARP — ربط الـ IP بالـ MAC'},
+      {p:'جوه الشبكة المحلية، الأجهزة بتحتاج تعرف MAC صاحب كل IP. البروتوكول المسؤول هو <b>ARP</b>: الجهاز بينادي «مين صاحب 192.168.1.1؟» واللي عنده العنوان بيرد بالـ MAC بتاعه.'},
+      {p:'المشكلة إن ARP مابيتحققش من هوية اللي بيرد. مهاجم على نفس الشبكة ممكن يرد بدل الراوتر ويخلي كل الترافيك يعدي عليه — الهجوم ده اسمه <b>ARP Spoofing</b> وبيحوّله لهجوم «رجل في النص» (MITM).'},
+      {h:'DHCP — توزيع العناوين تلقائيًا'},
+      {p:'بدل ما تحط IP لكل جهاز بإيدك، سيرفر DHCP بيوزّع العناوين تلقائيًا. العملية أربع خطوات (DORA): Discover ثم Offer ثم Request ثم Acknowledge.'},
+      {h:'ICMP — أدوات التشخيص'},
+      {p:'<code>ping</code> بيستخدم ICMP لاختبار الوصول لجهاز، و<code>traceroute</code> بيوريك المسار اللي بتمشي فيه الحزم خطوة بخطوة. كتير من الجدران النارية بتقفل ICMP من بره عشان ماتكشفش الشبكة.'},
+      {ex:{t:'مثال عملي',p:'شبكة شركة صغيرة فيها سويتش لللأجهزة وراوتر للخروج للإنترنت. لو السويتش اتخترق، المهاجم يقدر يعمل ARP spoofing ويشوف ترافيك كل الأجهزة اللي على نفس السويتش — حتى لو الراوتر سليم. عشان كده الشبكة بتتقسم VLANs.'}},
+      {tip:'مصطلح VLAN: تقسيم منطقي لسويتش واحد لشبكات منفصلة. بيقلل مجال البث وبيحصر الاختراق، وده من أهم خطوات تصميم شبكة آمنة.'}
+    ],
+    quiz:[
+      {q:'السويتش بيوجّه البيانات بناءً على إيه؟',o:['عنوان IP','عنوان MAC','اسم النطاق','رقم المنفذ'],a:1,why:'السويتش طبقة 2 وبيستخدم جدول عناوين MAC لتحويل الإطارات داخل الشبكة.'},
+      {q:'هجوم ARP Spoofing بيحصل في أنهي طبقة؟',o:['1','2','3','7'],a:1,why:'ARP بروتوكول طبقة ربط البيانات (2)، والهجوم بيستغل إن مفيش تحقق من هوية من بيرد.'},
+      {q:'البروتوكول اللي بيوزّع عناوين IP تلقائيًا إيه؟',o:['DNS','DHCP','ICMP','NAT'],a:1,why:'DHCP بيوزّع العناوين والأقنعة والبوابة الافتراضية تلقائيًا (DORA).'},
+      {q:'الفرق الجوهري بين الهَب والسويتش؟',o:['الهَب أسرع','السويتش بيبعت لكل المنافذ والهَب بيوجّه','الهَب بيبعت لكل المنافذ والسويتش بيوجّه للمنفذ الصح','مفيش فرق'],a:2,why:'الهَب بيبث لكل المنافذ (وده خطر تنصت)، السويتش بيوجّه الإطار للمنفذ المخصص للجهاز.'}
+    ]
+  },
+  {
+    id:'net-9',
+    title:'المنافذ والبروتوكولات المهمة',
+    minutes:12,
+    blocks:[
+      {p:'عنوان IP بيوصلك للجهاز، لكن الجهاز عليه خدمات كتير شغالة في نفس الوقت. <b>المنفذ</b> (Port) هو اللي بيحدد الخدمة: رقم من 0 لـ 65535.'},
+      {table:{head:['المنفذ','البروتوكول','الاستخدام'],rows:[
+        ['21','FTP','نقل ملفات (غير مشفّر)'],
+        ['22','SSH','إدارة سيرفرات عن بعد (مشفّر)'],
+        ['23','Telnet','إدارة عن بعد (غير مشفّر — ممنوع)'],
+        ['25','SMTP','إرسال بريد'],
+        ['53','DNS','ترجمة الأسماء'],
+        ['80 / 443','HTTP / HTTPS','الويب'],
+        ['3306','MySQL','قواعد بيانات'],
+        ['3389','RDP','سطح مكتب ويندوز عن بعد']
+      ]}},
+      {h:'ليه المنافذ مهمة في الأمن؟'},
+      {p:'كل منفذ مفتوح للإنترنت هو باب. سيرفر عليه SSH و RDP مفتوحين للعالم هو هدف يومي لهجمات تخمين كلمات السر. أول خطوة في أي مراجعة أمنية أو اختبار اختراق هي معرفة المنافذ المفتوحة.'},
+      {code:'nmap -sV 192.168.1.10\n\nPORT     STATE  SERVICE  VERSION\n22/tcp   open   ssh      OpenSSH 8.9\n80/tcp   open   http     nginx 1.24\n3306/tcp closed mysql'},
+      {ex:{t:'مثال عملي',p:'لو عندك سيرفر ويب، محتاج بس 80 و443 مفتوحين للعالم. SSH يفتح على IP محدد أو عبر VPN، وقاعدة البيانات تفضل جوه الشبكة الداخلية. أي منفذ زيادة هو سطح هجوم ببلاش.'}},
+      {h:'المنافذ والجدار الناري'},
+      {p:'الجدار الناري بيشتغل بقواعد: اسمح أو امنع، لأي IP، على أي منفذ، وبأي بروتوكول. القاعدة الافتراضية الصح: امنع كل حاجة، واسمح بالمحتاج بس.'},
+      {tip:'شغّلت خدمة ونسيت تقفل منفذها = ثغرة. فيه مواقع بتفهرس الأجهزة المكشوفة على الإنترنت، فمش محتاج حد يستهدفك شخصيًا عشان يلاقيك.'}
+    ],
+    quiz:[
+      {q:'SSH بيشتغل على أنهي منفذ افتراضيًا؟',o:['21','22','23','25'],a:1,why:'SSH على 22، وTelnet على 23 (غير مشفّر ولازم يتوقف استخدامه).'},
+      {q:'ليه Telnet خطر؟',o:['بطيء','بيشتغل على UDP','بيبعت البيانات وأسماء المستخدمين وكلمات السر بدون تشفير','مش مدعوم'],a:2,why:'Telnet مابيشفّرش أي حاجة، فأي حد على الشبكة يقدر يقرا الجلسة كلها. البديل SSH.'},
+      {q:'أفضل سياسة لجدار ناري؟',o:['اسمح بكل حاجة وامنع القليل','امنع كل حاجة واسمح بالمحتاج بس','افتح كل المنافذ للشبكة الداخلية','قفل الـ ICMP بس'],a:1,why:'مبدأ أقل صلاحية: deny by default ثم السماح بالخدمات المطلوبة فقط.'}
+    ]
+  }
+  ]
+},
+{
+  id:'linux',
+  title:'لينكس',
+  subtitle:'٧ دروس · النظام اللي هتشتغل عليه في الأمن',
+  desc:'أغلب السيرفرات وأدوات الأمن بتشتغل على لينكس. مش محتاج تبقى خبير، محتاج تتحرك في الطرفية بثقة.',
+  lessons:[
+  {
+    id:'lin-1',
+    title:'لينكس ونظام الملفات',
+    minutes:12,
+    blocks:[
+      {p:'<b>لينكس</b> نظام تشغيل مفتوح المصدر، وأغلب سيرفرات الإنترنت بتشتغل بيه. كمان أغلب أدوات الأمن (nmap، Wireshark، أدوات التحليل) مبنية عليه أو أسهل فيه بكتير.'},
+      {h:'ليه لازم تتعلمه؟'},
+      {ul:[
+        'السيرفرات اللي هتحميها غالبًا لينكس',
+        'الطرفية بتديك تحكم دقيق وسرعة في تنفيذ مهام متكررة',
+        'كتير من أدوات اختبار الاختراق والتحليل مابتشتغلش على ويندوز بنفس القوة'
+      ]},
+      {h:'شجرة الملفات'},
+      {p:'لينكس مابيبدأش من C: و D:. كله تحت مجلد واحد اسمه <code>/</code> (الجذر)، وكل حاجة بتتفرع منه.'},
+      {table:{head:['المسار','فيه إيه'],rows:[
+        ['/','الجذر — بداية كل حاجة'],
+        ['/home','مجلدات المستخدمين، مثل /home/ahmed'],
+        ['/root','مجلد مدير النظام (root)'],
+        ['/etc','ملفات الإعدادات'],
+        ['/var','ملفات بتتغير باستمرار: سجلات، قواعد بيانات'],
+        ['/bin و /usr/bin','البرامج والأوامر'],
+        ['/tmp','ملفات مؤقتة'],
+        ['/dev','الأجهزة والكروت']
+      ]}},
+      {ex:{t:'مثال عملي',p:'ملفات إعدادات أي خدمة تقريبًا في <code>/etc</code>. سجلاتها في <code>/var/log</code>. لو عايز تعرف خدمة زي SSH إعدادها فين، غالبًا <code>/etc/ssh/sshd_config</code>. اتحاد المكانين دول هو أول حاجة بتدور فيها في أي تحقيق.'}},
+      {h:'المستخدم العادي و root'},
+      {p:'في لينكس فيه مستخدم عادي ومستخدم أعلى صلاحية اسمه <b>root</b>. الشغل اليومي يكون بمستخدم عادي، ولو محتاج صلاحية عالية بتستخدم <code>sudo</code> قبل الأمر.'},
+      {note:'قاعدة ذهبية: ماتشتغلش بصلاحية root طول الوقت. أي أمر غلط بصلاحية root ممكن يبوّظ النظام، وأي برنامج خبيث بياخد نفس الصلاحية.'},
+      {p:'كمان فيه مفهوم <b>كل حاجة ملف</b>: حتى الأجهزة والمنافذ بتتعامل معاملة ملفات تحت <code>/dev</code>. الفكرة دي هي سر قوة لينكس وبساطته.'}
+    ],
+    quiz:[
+      {q:'فين ملفات إعدادات النظام في لينكس؟',o:['/home','/etc','/tmp','/var'],a:1,why:'/etc هو مكان ملفات الإعدادات. /var للسجلات والبيانات المتغيرة.'},
+      {q:'مستخدم root إيه مميز فيه؟',o:['مابيقدرش يقرا الملفات','عنده أعلى صلاحيات على النظام','بيشتغل على الويب بس','بيستخدم sudo دايمًا'],a:1,why:'root هو المستخدم الأعلى صلاحية؛ وبيستخدمه حد لازم، وده سبب إنه خطر لو استخدمته طول الوقت.'},
+      {q:'فين سجلات النظام غالبًا؟',o:['/bin','/var/log','/dev','/root'],a:1,why:'/var/log فيه سجلات النظام والخدمات، وهو أول مكان في أي تحقيق أمني.'}
+    ]
+  },
+  {
+    id:'lin-2',
+    title:'أول أوامر تتحرك بيها',
+    minutes:14,
+    blocks:[
+      {p:'الطرفية (Terminal) هي الواجهة اللي بتكتب فيها أوامر. كل أمر ليه شكل: <code>الأمر [خيارات] [هدف]</code>، زي <code>ls -l /home</code>.'},
+      {h:'التنقل ومعرفة مكانك'},
+      {table:{head:['الأمر','بيعمل إيه'],rows:[
+        ['pwd','بيوريك المسار الحالي'],
+        ['ls','بيعرض محتويات المجلد، و <code>ls -la</code> بيعرض المخفي والتفاصيل'],
+        ['cd /etc','بيدخلك مجلد'],
+        ['cd ..','بيرجعك مجلد لفوق'],
+        ['cd ~','بيرجعك لمجلد المستخدم بتاعك']
+      ]}},
+      {h:'التعامل مع الملفات'},
+      {table:{head:['الأمر','بيعمل إيه'],rows:[
+        ['cat file','بيعرض محتوى ملف'],
+        ['less file','بيقرأ ملف طويل صفحة صفحة (q للخروج)'],
+        ['mkdir folder','بيعمل مجلد'],
+        ['touch file','بيعمل ملف فاضي'],
+        ['cp a b','بينسخ'],
+        ['mv a b','بينقل أو بيعيد تسمية'],
+        ['rm file','بيمسح ملف — و <code>rm -r</code> للمجلدات']
+      ]}},
+      {code:'pwd\n/home/ahmed\n\nmkdir notes\ncd notes\ntouch day1.txt\necho "بدأت أتعلم لينكس" > day1.txt\ncat day1.txt'},
+      {h:'أوامر بتوفر وقت'},
+      {ul:[
+        '<code>history</code> بيعرض كل الأوامر اللي كتبتها',
+        '<code>clear</code> بينضف الشاشة',
+        '<code>man ls</code> بيعرض دليل استخدام الأمر',
+        '<code>Tab</code> بيكمّل أسماء الملفات والأوامر تلقائيًا — استخدمه دايمًا'
+      ]},
+      {ex:{t:'مثال عملي',p:'عايز تشوف آخر ٢٠ سطر من سجل: <code>tail -n 20 /var/log/syslog</code>. عايز تتابع السجل وهو بيتكتب لحظة بلحظة: <code>tail -f /var/log/syslog</code>. ده أول أمر بيستخدمه أي حد بيراقب سيرفر.'}},
+      {tip:'الملفات اللي بتبدأ بنقطة (زي <code>.bashrc</code>) مخفية. <code>ls -a</code> بيوريها. المهاجمين بيحطوا ملفاتهم في مجلدات مخفية عشان ماتتشافش بسهولة.'}
+    ],
+    quiz:[
+      {q:'أمر بيوريك المسار الحالي؟',o:['ls','pwd','cd','cat'],a:1,why:'pwd = print working directory، بيطبع مسارك الحالي.'},
+      {q:'عايز تعرض محتوى ملف نصي طويل صفحة صفحة، تستخدم إيه؟',o:['cat','less','touch','mv'],a:1,why:'less بيقرأ الملف على صفحات وبيسمح بالتمرير، أفضل من cat للملفات الطويلة.'},
+      {q:'الأمر ls -la بيعرض إيه زيادة؟',o:['الملفات المخفية والتفاصيل','حجم القرص','العمليات الشغالة','المنافذ المفتوحة'],a:0,why:'-l تفاصيل (صلاحيات، مالك، حجم) و -a بيشمل الملفات المخفية اللي بتبدأ بنقطة.'},
+      {q:'أمر بيمسح مجلد وكل اللي جواه؟',o:['rm folder','rm -r folder','mv folder','cp -r folder'],a:1,why:'rm -r (recursive) بيمسح المجلد ومحتواه. خطير ومفيش سلة محذوفات.'}
+    ]
+  },
+  {
+    id:'lin-3',
+    title:'الصلاحيات والمستخدمين',
+    minutes:15,
+    blocks:[
+      {p:'كل ملف في لينكس ليه مالك ومجموعة وصلاحيات. الصلاحيات دي هي أساس الأمان في النظام: مين يقدر يقرا، ومين يكتب، ومين ينفّذ.'},
+      {h:'قراءة الصلاحيات'},
+      {p:'لما تكتب <code>ls -l</code> هتشوف حاجة زي <code>-rwxr-xr--</code>. الحروف دي بتتقسم لثلاث مجموعات: مالك الملف، المجموعة، والباقي.'},
+      {table:{head:['الحرف','المعنى','القيمة'],rows:[
+        ['r','قراءة (read)','4'],
+        ['w','كتابة (write)','2'],
+        ['x','تنفيذ (execute)','1'],
+        ['-','مفيش صلاحية','0']
+      ]}},
+      {p:'مثال: <code>-rwxr-xr--</code> معناه المالك يقرا ويكتب وينفّذ (7)، المجموعة تقرا وتنفّذ (5)، الباقي يقرا بس (4) — يعني 754.'},
+      {h:'تغيير الصلاحيات'},
+      {code:'chmod 754 file.txt\nchmod +x script.sh\nchown ahmed file.txt\nchgrp admins file.txt'},
+      {p:'<code>chmod</code> بيغيّر الصلاحيات، <code>chown</code> بيغيّر المالك، <code>chgrp</code> بيغيّر المجموعة.'},
+      {h:'sudo والمستخدمين'},
+      {ul:[
+        '<code>sudo</code> بينفّذ أمر بصلاحية root مؤقتًا',
+        '<code>whoami</code> بيوريك انت مين دلوقتي',
+        '<code>id</code> بيوريك المستخدم والمجموعات',
+        '<code>useradd</code> و <code>passwd</code> لإضافة مستخدمين وتغيير كلمات السر'
+      ]},
+      {ex:{t:'مثال عملي',p:'ملف فيه كلمات سر أو مفاتيح لازم يكون صلاحياته 600 (المالك يقرا ويكتب بس). لو ملف SSH الخاص بيك (<code>~/.ssh/id_rsa</code>) صلاحياته مفتوحة، SSH بيرفض يستخدمه — لأن أي مستخدم تاني على الجهاز يقدر يقراه.'}},
+      {h:'ليه ده مهم في الأمن؟'},
+      {p:'كتير من حالات «رفع الصلاحيات» (Privilege Escalation) بتبدأ من ملف أو برنامج مفتوح الصلاحيات أو أمر بيشتغل بصلاحية root بدون تحقق. أول حاجة بتتفحص بعد أي اختراق: إيه الملفات المكتوبة من مستخدم عادي وبتتنفّذ بصلاحية أعلى.'},
+      {tip:'قاعدة 777 (الكل يقدر يعمل كل حاجة) تقريبًا دايمًا غلط. لو لقيتها في سيرفر، دي علامة على إعداد مهمل وثغرة محتملة.'}
+    ],
+    quiz:[
+      {q:'الصلاحية 755 معناها إيه؟',o:['الكل قراءة وكتابة','المالك كامل، والمجموعة والباقي قراءة وتنفيذ','مفيش صلاحيات','المالك قراءة بس'],a:1,why:'7 = rwx للمالك، 5 = r-x للمجموعة، 5 = r-x للباقي.'},
+      {q:'أمر بيغيّر مالك ملف؟',o:['chmod','chown','chgrp','sudo'],a:1,why:'chown = change owner. chmod للصلاحيات، chgrp للمجموعة.'},
+      {q:'ليه صلاحية 600 مناسبة لملف فيه مفتاح SSH؟',o:['عشان يبقى أسرع','عشان المالك بس يقدر يقرا ويكتب','عشان يقدر يشتغل على الويب','عشان يبقى مشفّر'],a:1,why:'6 = قراءة وكتابة للمالك فقط، والباقي صفر. أي صلاحية زيادة معناها إن مستخدم تاني يقدر يقرا المفتاح.'}
+    ]
+  },
+  {
+    id:'lin-4',
+    title:'البحث والتصفية — قوة الطرفية',
+    minutes:14,
+    blocks:[
+      {p:'قوة لينكس الحقيقية إنك بتوصل أوامر ببعض، وكل أمر بياخد ناتج اللي قبله ويعمل عليه. ده اسمه <b>pipe</b> وبيرمز له بـ <code>|</code>.'},
+      {h:'grep — دور جوه النصوص'},
+      {code:'grep "error" /var/log/syslog\ngrep -i "failed" auth.log\ngrep -r "password" /etc/'},
+      {p:'<code>grep</code> بيدور على كلمة جوه ملف. <code>-i</code> بيتجاهل حالة الحروف، <code>-r</code> بيدور جوه مجلد كامل، <code>-v</code> بيعرض السطور اللي <b>مش</b> فيها الكلمة.'},
+      {h:'find — دور على الملفات'},
+      {code:'find / -name "*.conf"\nfind /home -type f -mtime -7\nfind / -perm -4000 -type f 2>/dev/null'},
+      {p:'<code>find</code> بيدور بالاسم، النوع، تاريخ التعديل، أو الصلاحيات. الأمر التالت بيدور على ملفات SUID — ودي حاجة بيدور عليها أي مختبر اختراق عشان ممكن ترفع الصلاحيات.'},
+      {h:'إعادة التوجيه'},
+      {table:{head:['الرمز','معناه'],rows:[
+        ['>','اكتب الناتج في ملف (بيمسح القديم)'],
+        ['>>','أضف الناتج لآخر الملف'],
+        ['2>','اكتب الأخطاء بس في ملف'],
+        ['|','مرّر الناتج لأمر تاني']
+      ]}},
+      {code:'cat access.log | grep "404" | wc -l\ngrep "Failed password" /var/log/auth.log | tail -20'},
+      {ex:{t:'مثال عملي',p:'عايز تعرف كام محاولة دخول فاشلة حصلت النهاردة: <code>grep "Failed password" /var/log/auth.log | wc -l</code>. عايز تشوف أكتر IP بيحاول: <code>grep "Failed password" /var/log/auth.log | awk "{print $11}" | sort | uniq -c | sort -rn | head</code>. ده بالظبط أول تحليل بيعمله محلل SOC.'}},
+      {tip:'كل ما تتمكن من grep و find و pipes، كل ما يبقى التحقيق في أي حادث أسرع بكتير من قعدة تدوّر بعينك في ملفات ضخمة.'}
+    ],
+    quiz:[
+      {q:'الرمز | بيعمل إيه؟',o:['بيمسح الملف','بيمرّر ناتج أمر كمدخل لأمر تاني','بيعيد تشغيل الأمر','بيوقف الأمر'],a:1,why:'الـ pipe بيوصل ناتج الأمر الأول بمدخل الأمر التاني.'},
+      {q:'أمر بيدور جوه ملف على كلمة معينة؟',o:['find','grep','ls','cat'],a:1,why:'grep بيدور في محتوى الملفات. find بيدور على الملفات نفسها بالاسم أو الخصائص.'},
+      {q:'الفرق بين > و >>؟',o:['مفيش فرق','> بيضيف و >> بيمسح','> بيمسح ويكتب من الأول و >> بيضيف','> للأخطاء بس'],a:2,why:'> بيكتب ملف جديد (بيمسح القديم)، >> بيضيف في آخر الملف.'}
+    ]
+  },
+  {
+    id:'lin-5',
+    title:'العمليات والخدمات',
+    minutes:13,
+    blocks:[
+      {p:'كل برنامج شغال على لينكس اسمه <b>عملية</b> (Process) وليه رقم تعريفي PID. إدارتها جزء أساسي من شغل أي حد بيشتغل على سيرفر.'},
+      {h:'متابعة العمليات'},
+      {table:{head:['الأمر','بيعمل إيه'],rows:[
+        ['ps aux','بيعرض كل العمليات الشغالة'],
+        ['top / htop','متابعة حية لاستهلاك المعالج والذاكرة'],
+        ['kill PID','بيبعت إشارة إنهاء لعملية'],
+        ['kill -9 PID','إجبار الإنهاء (آخر حل)'],
+        ['jobs و fg','إدارة العمليات في نفس الجلسة']
+      ]}},
+      {h:'الخدمات (Services)'},
+      {p:'الخدمة برنامج بيشتغل في الخلفية باستمرار: ويب سيرفر، SSH، قاعدة بيانات. الأدوات الحديثة بتديرها بـ <b>systemctl</b>.'},
+      {code:'systemctl status ssh\nsystemctl start nginx\nsystemctl stop nginx\nsystemctl enable ssh\nsystemctl list-units --type=service --state=running'},
+      {p:'<code>status</code> بيوريك الحالة، <code>start/stop</code> بيشغّل ويوقف، <code>enable</code> بيخليها تشتغل تلقائيًا مع بداية النظام.'},
+      {ex:{t:'مثال عملي',p:'سيرفر ويب بطيء: <code>top</code> بيوريك أول عملية بتاكل المعالج. لو لقيت عملية غريبة باسم عشوائي شغالة بصلاحية عالية وبتستهلك ٩٠٪ من المعالج، دي علامة كلاسيكية على تعدين عملات أو برمجية خبيثة — وقتها تفحص <code>/proc/PID</code> وتشوف الملف التنفيذي منين.'}},
+      {note:'فيه أدوات أقدم زي <code>service</code> و <code>systemd</code> على توزيعات مختلفة. الفكرة واحدة: خدمة، حالة، إعدادات.'},
+      {tip:'أي عملية مش عارفها ومش متوقعها، افحصها: <code>ps -fp PID</code>، <code>ls -l /proc/PID/exe</code>، و<code>lsof -p PID</code>. ده أول خطوة في التحقيق في اختراق سيرفر.'}
+    ],
+    quiz:[
+      {q:'أمر بيوريك العمليات الشغالة وترتيبها حسب استهلاك الموارد؟',o:['ls','top','cat','pwd'],a:1,why:'top (وhtop) بيعرضوا العمليات حية مع استهلاك المعالج والذاكرة.'},
+      {q:'عايز تشغّل خدمة SSH دلوقتي، تستخدم إيه؟',o:['systemctl start ssh','systemctl enable ssh','ssh start','service --run ssh'],a:0,why:'start بيشغّلها فورًا. enable بيخليها تبدأ تلقائيًا مع النظام — حاجتين مختلفتين.'},
+      {q:'PID إيه؟',o:['رقم المنفذ','رقم تعريفي للعملية','اسم المستخدم','عنوان IP'],a:1,why:'PID = Process ID، رقم فريد لكل عملية شغالة.'}
+    ]
+  },
+  {
+    id:'lin-6',
+    title:'الحزم والشبكة من الطرفية',
+    minutes:12,
+    blocks:[
+      {p:'مش كل حاجة هتتنزّل من موقع. في لينكس البرامج بتتثبّت من مستودعات (Repositories) بأوامر بسيطة، والشبكة بتتفحص من الطرفية بأدوات خفيفة.'},
+      {h:'إدارة الحزم'},
+      {table:{head:['التوزيعة','التثبيت','التحديث'],rows:[
+        ['Debian / Ubuntu','sudo apt install nmap','sudo apt update && sudo apt upgrade'],
+        ['Red Hat / Fedora','sudo dnf install nmap','sudo dnf upgrade']
+      ]}},
+      {h:'الشبكة من الطرفية'},
+      {table:{head:['الأمر','بيعمل إيه'],rows:[
+        ['ip a','عناوين الأجهزة والكرتات'],
+        ['ip r','جدول التوجيه (Routes)'],
+        ['ping host','اختبار الوصول'],
+        ['ss -tulpn','المنافذ المفتوحة والخدمات اللي بتسمع عليها'],
+        ['curl -I https://example.com','طلب HTTP وعرض الهيدرز'],
+        ['dig example.com','استعلام DNS']
+      ]}},
+      {code:'ss -tulpn\nNetid State  Local Address:Port  Process\ntcp   LISTEN 0.0.0.0:22          sshd\ntcp   LISTEN 127.0.0.1:3306        mysqld'},
+      {p:'في المثال ده: SSH مفتوح لكل العناوين (0.0.0.0)، وقاعدة البيانات مفتوحة على 127.0.0.1 بس — يعني من نفس الجهاز فقط. ده إعداد سليم.'},
+      {ex:{t:'مثال عملي',p:'لو عايز تعرف خدمة معينة شغالة على أنهي منفذ: <code>ss -tulpn | grep 3306</code>. ولو عايز تتأكد إن موقع بيرد فعلًا: <code>curl -I https://example.com</code> هيرجع لك كود الحالة والهيدرز من غير ما يحمّل الصفحة كلها.'}},
+      {tip:'<code>0.0.0.0</code> معناها «كل العناوين» — أي حد يقدر يوصل. <code>127.0.0.1</code> معناها الجهاز نفسه بس. الفرق ده بين خدمة داخلية آمنة وخدمة مكشوفة للعالم.'}
+    ],
+    quiz:[
+      {q:'أمر بيعرض المنافذ المفتوحة والخدمات الشغالة؟',o:['ss -tulpn','ip a','ping','dig'],a:0,why:'ss -tulpn بيعرض المنافذ اللي في حالة LISTEN والعمليات المسؤولة عنها.'},
+      {q:'خدمة مفتوحة على 127.0.0.1:3306 معناها إيه؟',o:['مكشوفة للعالم','متاحة من نفس الجهاز فقط','مقفولة تمامًا','بتشتغل على الويب'],a:1,why:'127.0.0.1 عنوان محلي (loopback)، فالخدمة متاحة من الجهاز نفسه بس.'},
+      {q:'على Ubuntu، أمر تثبيت برنامج إيه؟',o:['apt install','yum install','dnf install','pip get'],a:0,why:'apt هو مدير الحزم في Debian/Ubuntu. dnf/yum لتوزيعات Red Hat.'}
+    ]
+  },
+  {
+    id:'lin-7',
+    title:'السجلات والتحقيق المبدئي',
+    minutes:14,
+    blocks:[
+      {p:'السجلات (Logs) هي الذاكرة اللي النظام بيسجل فيها كل حاجة حصلت. في الأمن، السجل هو الدليل. من غيره مفيش تحقيق.'},
+      {h:'أهم السجلات في لينكس'},
+      {table:{head:['المسار','فيه إيه'],rows:[
+        ['/var/log/auth.log','محاولات الدخول، sudo، تغييرات الحسابات'],
+        ['/var/log/syslog','أحداث النظام العامة'],
+        ['/var/log/nginx/access.log','كل طلب وصل للويب سيرفر'],
+        ['/var/log/nginx/error.log','أخطاء الويب سيرفر'],
+        ['/var/log/kern.log','أحداث الكيرنل'],
+        ['journalctl','سجلات systemd الموحّدة']
+      ]}},
+      {h:'أول خمس خطوات في أي اشتباه اختراق'},
+      {ol:[
+        'افحص محاولات الدخول: <code>grep "Failed password" /var/log/auth.log</code>',
+        'شوف الحسابات الجديدة: <code>grep "new user" /var/log/auth.log</code>',
+        'راجع الـ cron jobs: <code>crontab -l</code> و <code>cat /etc/crontab</code>',
+        'شوف العمليات الغريبة: <code>ps aux</code> و <code>ss -tulpn</code>',
+        'راجع الملفات المعدّلة حديثًا: <code>find / -mtime -1 -type f 2>/dev/null | head -50</code>'
+      ]},
+      {ex:{t:'مثال عملي',p:'سيرفر ويب بيبعت ترافيك غريب. تفتح <code>access.log</code> وتلاقي مئات الطلبات على مسار زي <code>/wp-login.php</code> من نفس الـ IP في دقيقة. ده هجوم تخمين كلمات سر. الحل الفوري: حجب الـ IP، وتغيير كلمة السر، وتشغيل حماية إضافية على صفحة الدخول.'}},
+      {h:'قراءة سطر من access.log'},
+      {code:'192.168.1.50 - - [05/Dec/2026:10:22:31] "GET /admin HTTP/1.1" 403 1542\n\nIP الزائر | التاريخ | الطلب | كود الحالة | حجم الرد'},
+      {tip:'السجلات ممكن تتعدّل لو المهاجم وصل لصلاحية root. عشان كده النسخ الاحتياطي للسجلات على سيرفر منفصل (Log server) من أساسيات الأمن — عشان الدليل يفضل موجود.'}
+    ],
+    quiz:[
+      {q:'فين تلاقي محاولات تسجيل الدخول الفاشلة في لينكس؟',o:['/var/log/auth.log','/etc/passwd','/home','/tmp'],a:0,why:'auth.log بيسجل مصادقة المستخدمين: دخول، فشل، sudo، تغييرات الحسابات.'},
+      {q:'ليه بنبعت السجلات لسيرفر منفصل؟',o:['لتوفير مساحة بس','عشان لو الجهاز اتخترق السجلات ماتتعدّلش','لأن النظام مايقراهاش','لتسريع الشبكة'],a:1,why:'مهاجم بصلاحية عالية ممكن يمسح أو يعدّل السجلات المحلية. نسخة منفصلة بتحفظ الدليل.'},
+      {q:'أمر بيعرض المهام المجدولة للمستخدم الحالي؟',o:['crontab -l','ps aux','systemctl','ls -l'],a:0,why:'crontab -l بيعرض مهام cron للمستخدم. المهام دي من أشهر أماكن تثبيت برمجية خبيثة.'},
+      {q:'كود 403 في access.log معناه إيه؟',o:['نجح','ممنوع الوصول','الصفحة مش موجودة','خطأ سيرفر'],a:1,why:'403 = Forbidden: السيرفر فهم الطلب لكن رفضه. تكراره على مسارات إدارية علامة على محاولات اختراق.'}
+    ]
+  }
+  ]
+},
+{
+  id:'security',
+  title:'أساسيات الأمن',
+  subtitle:'٦ دروس · تفكير المحلل الأمني',
+  desc:'هنا تفهم الأمن كمهنة: إيه اللي بنحميه، من مين، وإزاي. الدروس دي هي أساس منهج Security+ بعد كده.',
+  lessons:[
+  {
+    id:'sec-1',
+    title:'ثالوث CIA',
+    minutes:11,
+    blocks:[
+      {p:'قبل أي أداة أو شهادة، لازم تعرف إيه اللي بتحميه. الأمن بيقوم على ثلاث أهداف معروفة باسم <b>ثالوث CIA</b>: السرية، السلامة، الإتاحة.'},
+      {table:{head:['المبدأ','معناه','بيتحقق بإيه'],rows:[
+        ['السرية (Confidentiality)','المعلومة ماتوصلش لغير المصرح لهم','التشفير، الصلاحيات، التصنيف'],
+        ['السلامة (Integrity)','المعلومة ماتتغيّرش غلط أو متعمّد','الهاش، التوقيعات، ضوابط التعديل'],
+        ['الإتاحة (Availability)','الخدمة موجودة وقت ما تحتاجها','نسخ احتياطي، حماية من DDoS، أنظمة بديلة']
+      ]}},
+      {h:'إزاي الثلاثة بيتصادموا'},
+      {p:'المبادئ دي بتتزن مع بعض. لو خزّنت كل حاجة مشفّرة ومفيش حد عنده مفتاح، السرية عالية والإتاحة صفر. لو سمحت لكل الناس تعدّل، الإتاحة عالية والسلامة صفر. الأمن الحقيقي هو توازن، مش تشديد أعمى.'},
+      {ex:{t:'مثال عملي',p:'مستشفى: سجلات المرضى لازم تكون <b>سرية</b> (محدش يشوفها غير المصرح لهم)، و<b>سليمة</b> (جرعة الدواء ماتتغيّرش)، و<b>متاحة</b> (الدكتور يقدر يفتحها في الطوارئ). لو النظام واقع، المريض في خطر — حتى لو البيانات آمنة تمامًا.'}},
+      {h:'إيه اللي بنحميه بالظبط؟'},
+      {p:'بنحمي بيانات وأنظمة وشبكات، وكمان <b>سمعة</b> و<b>ثقة</b>. أغلب الشركات بتتحسب خسارتها بعد الاختراق مش بالفلوس المسروقة، بل بالثقة اللي راحت والعملاء اللي مشيوا.'},
+      {tip:'لما تسمع عن أي هجوم، صنّفه على الثلاثة: هجوم تصيّد بيستهدف السرية، هجوم تعديل فواتير بيستهدف السلامة، هجوم DDoS بيستهدف الإتاحة. التصنيف ده بيحدد الدفاع.'},
+      {note:'فيه امتداد للثالوث اسمه Parkerian Hexad بيضيف: الحيازة (Possession)، الأصالة (Authenticity)، والفائدة (Utility). مش محتاج تحفظه دلوقتي، بس اعرف إن الثالوث مش النهاية.'}
+    ],
+    quiz:[
+      {q:'التشفير بيخدم أنهي مبدأ أساسًا؟',o:['الإتاحة','السرية','السلامة','الأصالة'],a:1,why:'التشفير بيمنع غير المصرح لهم من قراءة البيانات، فهو أساس السرية.'},
+      {q:'هجوم DDoS بيستهدف إيه؟',o:['السرية','السلامة','الإتاحة','الأصالة'],a:2,why:'DDoS بيغرق الخدمة بحيث ماتبقاش متاحة للمستخدمين الحقيقيين.'},
+      {q:'إزاي نتأكد إن ملف ماتغيّرش في الطريق؟',o:['بالتشفير','بمقارنة الهاش','بكلمة سر','بجدار ناري'],a:1,why:'الهاش بصمة رقمية للملف؛ لو اتغير حرف واحد، الهاش بيتغير تمامًا.'},
+      {q:'مدير بيمنع النسخ الاحتياطي عشان «يوفّر» — ده بيضعف أنهي مبدأ؟',o:['السرية','السلامة','الإتاحة','ولا حاجة'],a:2,why:'من غير نسخ احتياطي، أي عطل أو هجوم ransomware بيخلي الخدمة والبيانات مش متاحة.'}
+    ]
+  },
+  {
+    id:'sec-2',
+    title:'مين المهاجم؟ وأنواع التهديدات',
+    minutes:12,
+    blocks:[
+      {p:'قبل ما تدافع، لازم تعرف مين اللي بيهاجم وليه. المهاجمين مش نوع واحد، وكل نوع ليه دوافع وقدرات مختلفة.'},
+      {h:'أنواع المهاجمين'},
+      {table:{head:['النوع','دوافعه','خطورته'],rows:[
+        ['سكربت كيدي (Script Kiddie)','فضول أو شهرة','منخفضة، بيستخدم أدوات جاهزة'],
+        ['مجرم منظم','فلوس: فدية، بيع بيانات','عالية، منظم ومحترف'],
+        ['هاكر أخلاقي','اختبار وتأمين بمقابل','مفيد — بيشتغل بموافقة'],
+        ['مدعوم من دولة','تجسس، تخريب، حرب معلومات','أعلى خطورة، موارد ضخمة'],
+        ['داخلي (Insider)','غضب، طمع، إهمال','خطير جدًا لأنه عنده صلاحيات'],
+        ['هاكتيفيست','رسالة سياسية أو اجتماعية','متوسط، غالبًا DDoS أو تسريب']
+      ]}},
+      {h:'التهديد والخطر والثغرة'},
+      {p:'تلات كلمات بتتخلط كتير:'},
+      {ul:[
+        '<b>ثغرة</b> (Vulnerability): ضعف في نظام — نسخة قديمة، كلمة سر ضعيفة، إعداد مفتوح.',
+        '<b>تهديد</b> (Threat): مين أو إيه اللي ممكن يستغل الضعف — مهاجم، برمجية، كارثة.',
+        '<b>خطر</b> (Risk): احتمال إن التهديد يستغل الثغرة فعلًا، وحجم الضرر لو حصل.'
+      ]},
+      {p:'المعادلة العملية: <b>خطر = تهديد × ثغرة × أثر</b>. عشان كده الأمن مش «نمنع كل حاجة»، لكن نقلل الخطر لأقل حد ممكن.'},
+      {ex:{t:'مثال عملي',p:'سيرفر عليه نسخة قديمة فيها ثغرة معروفة (ثغرة). فيه بوتات على الإنترنت بتدور على النسخة دي (تهديد). لو السيرفر متاح للعالم (خطر عالي). لو السيرفر جوه شبكة داخلية ومش متاح للإنترنت، الخطر بيقل جدًا حتى لو الثغرة موجودة.'}},
+      {h:'سطح الهجوم'},
+      {p:'كل خدمة مفتوحة، كل حساب، كل تطبيق، كل جهاز على الشبكة = نقطة ممكن يتدخل منها. تقليل <b>سطح الهجوم</b> هو أهم مبدأ عملي: شيل اللي مش محتاجه.'},
+      {tip:'التهديد الداخلي مش بالضرورة سوء نية. موظف بيستخدم فلاشة ملغّمة أو بيفتح إيميل تصيّد هو نفس الضرر — وده سبب إن التدريب جزء من الأمن، مش رفاهية.'}
+    ],
+    quiz:[
+      {q:'موظف عنده صلاحيات وبيبيع بيانات الشركة — ده أي نوع مهاجم؟',o:['سكربت كيدي','تهديد داخلي','هاكر أخلاقي','هاكتيفيست'],a:1,why:'التهديد الداخلي هو أي حد جوه المؤسسة بيستغل صلاحياته أو وصوله.'},
+      {q:'ثغرة معناها إيه؟',o:['مهاجم محتمل','ضعف ممكن يتستغل','ضرر حصل فعلًا','أداة حماية'],a:1,why:'الثغرة ضعف في النظام. التهديد هو اللي بيستغلها، والخطر هو احتمال وقعها وأثرها.'},
+      {q:'تقليل سطح الهجوم معناه إيه؟',o:['شراء أدوات أكتر','شيل الخدمات والحسابات غير المستخدمة','زيادة كلمات السر','قفل كل الإنترنت'],a:1,why:'كل خدمة أو حساب مش محتاجه هو باب زيادة. شيله بيقلل فرص الاختراق من غير أي تكلفة.'}
+    ]
+  },
+  {
+    id:'sec-3',
+    title:'التصيّد والهندسة الاجتماعية',
+    minutes:14,
+    blocks:[
+      {p:'أنجح هجمات في العالم مش بتخترق النظام، بتخترق الإنسان. <b>الهندسة الاجتماعية</b> هي استغلال الثقة والاستعجال والفضول عشان تخلّي الشخص نفسه يعمل الغلطة.'},
+      {h:'أشكال التصيّد'},
+      {table:{head:['النوع','شكله'],rows:[
+        ['تصيّد بريدي (Phishing)','إيميل بيقلّد بنك أو شركة وبيطلب تدوس لينك أو تدخل بيانات'],
+        ['تصيّد موجّه (Spear Phishing)','إيميل مخصص لشخص معين بمعلومات عنه'],
+        ['تصيّد صوتي (Vishing)','مكالمة من «الدعم الفني» أو «البنك»'],
+        ['تصيّد رسائل (Smishing)','رسالة SMS فيها لينك أو رقم'],
+        ['اصطياد الحيتان (Whaling)','استهداف مدير تنفيذي بمحتوى مقنع']
+      ]}},
+      {h:'علامات الرسالة المشبوهة'},
+      {ul:[
+        'استعجال مبالغ فيه: «حسابك هيتقفل خلال ساعة»',
+        'خطأ بسيط في اسم النطاق: <code>micros0ft.com</code> بدل microsoft.com',
+        'طلب بيانات حساسة (باسورد، كود تحقق، كارت) — البنوك مش بتطلبها أبدًا',
+        'مرفقات غير متوقعة، خاصة ملفات مضغوطة أو Office',
+        'أسلوب عام «عزيزي العميل» بدل اسمك',
+        'روابط مختصرة تخفي العنوان الحقيقي'
+      ]},
+      {ex:{t:'مثال عملي',p:'رسالة من «IT» بتقول: «فيه تحديث أمني عاجل، سجّل دخول من اللينك ده خلال ٣٠ دقيقة». اللينك بيروح لصفحة شكلها زي صفحة الشركة، بتاخد اسمك وباسوردك. المهاجم بيستخدم البيانات دي يدخل الحساب الحقيقي — ومحدش اخترق أي نظام تقنيًا.'}},
+      {h:'إزاي تتحقق قبل ما تدوس'},
+      {ol:[
+        'مرّر الماوس على اللينك وشوف العنوان الحقيقي قبل الضغط',
+        'اتصل بالشخص أو الشركة على رقم معروف، مش على رقم جوه الرسالة',
+        'افتح الموقع بنفسك من المتصفح بدل اللينك',
+        'لو الرسالة بتطلب استعجال، خد وقتك — الاستعجال هو أداة المهاجم الأساسية'
+      ]},
+      {tip:'التحقق بخطوتين (MFA) بيقلل ضرر التصيّد جدًا: حتى لو الباسورد اتسرق، المهاجم محتاج الكود التاني. لكنه مش سحر — فيه تصيّد بياخد الكود كمان، فالتوعية لسه الأساس.'},
+      {note:'الشركات بتعمل اختبارات تصيّد دورية للموظفين، ومحلل SOC بيقرا بلاغات الموظفين عن رسائل مشبوهة ويحللها. ده جزء يومي من الشغل.'}
+    ],
+    quiz:[
+      {q:'أخطر علامة في إيميل بيطلب بياناتك إيه؟',o:['مكتوب بالعربي','استعجال شديد وطلب بيانات حساسة','فيه شعار الشركة','مبعوت الصبح'],a:1,why:'الاستعجال + طلب بيانات حساسة هو النمط الكلاسيكي للتصيّد. الشعار سهل التقليد.'},
+      {q:'Spear Phishing بيفرق عن التصيّد العادي إزاي؟',o:['بيستخدم مكالمات','مخصص لشخص معين بمعلومات عنه','بيحصل على السوشيال ميديا بس','بيستهدف الأجهزة'],a:1,why:'التصيّد الموجّه بيُكتب لهدف محدد بمعلومات حقيقية عنه، فبيبقى أقنع وأخطر.'},
+      {q:'إيه أفضل رد على مكالمة «الدعم الفني» بتطلب كود التحقق؟',o:['تقوله الكود','تعلّق وتتصل بالشركة على رقمها الرسمي','تبعتلهم باسوردك','تطنّش وتفتح اللينك اللي بعتوه'],a:1,why:'أي طلب لكود تحقق أو باسورد على مكالمة هو احتيال. التحقق يكون بقناة مستقلة تعرفها انت.'}
+    ]
+  },
+  {
+    id:'sec-4',
+    title:'البرمجيات الخبيثة',
+    minutes:13,
+    blocks:[
+      {p:'<b>البرمجية الخبيثة</b> (Malware) أي برنامج بيشتغل على جهازك بنية سيئة: يسرق، يشفّر، يتجسّس، أو يخلي جهازك يهاجم غيره.'},
+      {h:'الأنواع الأساسية'},
+      {table:{head:['النوع','بيعمل إيه'],rows:[
+        ['فيروس (Virus)','بيلتصق بملف وبينتشر لما الملف يتنفّذ'],
+        ['دودة (Worm)','بتنتشر لوحدها عبر الشبكة من غير تدخل'],
+        ['حصان طروادة (Trojan)','بيتقمّص برنامج مفيد ويفتح باب خلفي'],
+        ['برمجية فدية (Ransomware)','بتشفّر ملفاتك وتطلب فلوس لفك التشفير'],
+        ['برمجية تجسس (Spyware)','بتسجل ضغطات الكيبورد والشاشة وتراقب'],
+        ['باب خلفي (Backdoor)','وصول دائم للمهاجم من غير كلمة سر'],
+        ['تعدين خفي (Cryptojacking)','بيستخدم جهازك في تعدين عملات']
+      ]}},
+      {h:'دورة حياة الهجوم — Ransomware كمثال'},
+      {ol:[
+        'الوصول: إيميل تصيّد أو ثغرة في خدمة مكشوفة',
+        'التثبيت: تنزيل برنامج بيشتغل في الخلفية',
+        'الانتشار: محاولة الوصول لسيرفرات وأجهزة تانية على الشبكة',
+        'التشفير: تشفير الملفات وطلب فدية',
+        'الابتزاز: تهديد بتسريب البيانات لو مدفعتش'
+      ]},
+      {ex:{t:'مثال عملي',p:'شركة كل موظفيها بيشتغلوا بحساب مدير على أجهزتهم. جهاز واحد اتخترق عبر إيميل، والبرمجية قدرت تشفّر كل الملفات المشتركة على السيرفر في دقايق. لو كل موظف كان بحساب محدود، والنسخ الاحتياطي منفصل، الضرر كان اتحدد في جهاز واحد.'}},
+      {h:'إزاي تكتشف برمجية خبيثة؟'},
+      {ul:[
+        'استهلاك معالج أو شبكة عالي من غير سبب',
+        'عمليات بأسماء غريبة أو من مجلدات مؤقتة',
+        'اتصالات خارجية منتظمة لسيرفر واحد غريب (Beaconing)',
+        'تغيّر مفاجئ في امتدادات الملفات أو ظهور ملفات فدية',
+        'تعطيل مضاد الفيروسات أو تحديثات النظام'
+      ]},
+      {tip:'النسخ الاحتياطي المنفصل (Offline) هو أفضل دفاع ضد الفدية. النسخة المتصلة بالشبكة بتتشفر مع الأصل. قاعدة 3-2-1: ٣ نسخ، على وسيطين، واحدة بره المكان.'},
+      {note:'ملف واحد مشفّر مش معناه فدية دايمًا — ممكن يكون خطأ في برنامج. التحقق ببصمة الملف (Hash) على مواقع فحص زي VirusTotal بيحسم الموضوع.'}
+    ],
+    quiz:[
+      {q:'الفرق الأساسي بين الفيروس والدودة؟',o:['الفيروس أسرع','الدودة بتنتشر لوحدها عبر الشبكة','الفيروس مش خطر','الدودة بتشفّر الملفات'],a:1,why:'الدودة بتنتشر تلقائيًا من جهاز لجهاز عبر الشبكة من غير ما حد يشغّلها.'},
+      {q:'أفضل دفاع ضد برمجية الفدية؟',o:['مضاد فيروسات بس','نسخ احتياطي منفصل وغير متصل','تغيير كلمة السر كل شهر','جدار ناري بس'],a:1,why:'الفدية بتشفّر كل حاجة متاحة على الشبكة. النسخة المنفصلة هي اللي بتنجّيك.'},
+      {q:'حصان طروادة بيتسمى كده ليه؟',o:['لأنه سريع','لأنه بيتخفى جوه برنامج يبان مفيد','لأنه بيشفّر الملفات','لأنه بيمسح الملفات'],a:1,why:'زي الحصان الخشبي: المستخدم بيثبّت برنامج مفيد ظاهريًا، وجواه الشيفرة الخبيثة.'}
+    ]
+  },
+  {
+    id:'sec-5',
+    title:'هجمات الشبكات',
+    minutes:15,
+    blocks:[
+      {p:'بعد ما فهمت الإنسان والبرمجيات، تعال للهجمات اللي بتحصل على مستوى الشبكة نفسها. أغلبها بيستغل إن البروتوكولات القديمة اتصممت على الثقة مش على التحقق.'},
+      {table:{head:['الهجوم','فكرته','أثره'],rows:[
+        ['DDoS','إغراق الخدمة بترافيك من آلاف المصادر','الخدمة بتقع أو بتبطأ'],
+        ['MITM','المهاجم بيقف في نص الاتصال','بيقرا ويعدّل الترافيك'],
+        ['ARP Spoofing','ردود ARP مزيّفة جوه الشبكة','تحويل الترافيك للمهاجم'],
+        ['DNS Spoofing','إجابة DNS مزيّفة','توجيه الضحية لموقع مزيّف'],
+        ['IP Spoofing','انتحال عنوان IP','تضليل التحقيقات وتجاوز فلترة بسيطة'],
+        ['Session Hijacking','سرقة جلسة مسجّلة بالفعل','دخول من غير كلمة سر'],
+        ['هجوم كلمات السر','تخمين أو Credential Stuffing','دخول لحسابات ببيانات مسربة']
+      ]}},
+      {h:'DDoS: إزاي بتحصل؟'},
+      {p:'المهاجم بيستخدم شبكة أجهزة مخترقة (Botnet) — ممكن تكون أجهزة كاميرات وموبايلات وإنترنت الأشياء. كل جهاز بيبعت طلبات، والخدمة بتغرق. الفرق بينها وبين الزيارة الكثيفة العادية: الطلبات بتيجي من مصادر كتير وبتشكل غير طبيعي.'},
+      {h:'MITM: رجل في النص'},
+      {p:'في شبكة واي فاي عامة، المهاجم بيعمل نقطة اتصال بنفس اسم الشبكة، وانت بتتصل بيها. كل الترافيك بيعدي عليه. لو المواقع HTTPS، بيشوف اسم النطاق بس مش المحتوى — عشان كده HTTPS مهم جدًا.'},
+      {ex:{t:'مثال عملي',p:'مقهى فيه واي فاي مفتوح. مهاجم بيعمل ARP spoofing ويخلي كل الأجهزة تفتكر إنه الراوتر. موقع HTTP واحد كفاية إنه ياخد باسورد. لو كل المواقع HTTPS، الأثر بيبقى محدود بس هو لسه شايف مين بيفتح إيه.'}},
+      {h:'هجمات كلمات السر'},
+      {ul:[
+        '<b>Brute Force</b>: تجربة كل الاحتمالات — بتفشل مع كلمة سر طويلة',
+        '<b>Dictionary Attack</b>: تجربة كلمات شائعة من قائمة',
+        '<b>Credential Stuffing</b>: استخدام بيانات مسربة من موقع تاني — أخطرها، لأن الناس بتعيد استخدام نفس الباسورد',
+        '<b>Password Spraying</b>: باسورد واحد شائع على كل الحسابات — بيتجنب قفل الحساب'
+      ]},
+      {tip:'الحل الأساسي ضد هجمات كلمات السر مش «باسورد أقوى» بس، لكن: كلمة سر طويلة فريدة لكل موقع + مدير كلمات سر + تحقق بخطوتين. وإعادة استخدام الباسورد هي الثغرة الحقيقية.'}
+    ],
+    quiz:[
+      {q:'هجوم MITM على واي فاي مفتوح بيقل أثره لو إيه؟',o:['المواقع HTTPS','الجهاز جديد','الشبكة سريعة','فيه مضاد فيروسات'],a:0,why:'HTTPS بيشفّر الاتصال، فالمهاجم بيشوف النطاق بس مش البيانات.'},
+      {q:'Credential Stuffing بيعتمد على إيه؟',o:['تخمين عشوائي','إعادة استخدام نفس الباسورد في مواقع مختلفة','اختراق السيرفر','هجوم DDoS'],a:1,why:'بيستخدم بيانات مسربة من موقع لتجربتها على مواقع تانية، وبتنجح لأن الناس بتعيد استخدام الباسورد.'},
+      {q:'ARP Spoofing بيحصل جوه أنهي نطاق؟',o:['الشبكة المحلية','الإنترنت كله','السيرفر نفسه','البريد'],a:0,why:'ARP بروتوكول محلي، فالهجوم بيحصل جوه الشبكة المحلية اللي المهاجم موجود فيها.'},
+      {q:'ليه Password Spraying بيتجنب قفل الحساب؟',o:['بيجرب باسورد واحد على حسابات كتير','بيجرب كتير على حساب واحد','بيستخدم فيروسات','بيشتغل على السيرفر'],a:0,why:'بيوزّع محاولات قليلة على حسابات كتير، فكل حساب مش بيتخطى حد المحاولات.'}
+    ]
+  },
+  {
+    id:'sec-6',
+    title:'الدفاعات — إزاي بنحمي فعلًا',
+    minutes:15,
+    blocks:[
+      {p:'الدفاع مش أداة واحدة. هو طبقات: كل طبقة بتقلل احتمال الاختراق، ولو حصل اختراق بتقلل الأثر. الفكرة دي اسمها <b>الدفاع بالعمق</b> (Defense in Depth).'},
+      {h:'الطبقات الأساسية'},
+      {table:{head:['الطبقة','أمثلة'],rows:[
+        ['الشبكة','جدار ناري، تقسيم VLAN، VPN، مراقبة الترافيك'],
+        ['الأجهزة','تحديثات النظام، مضاد فيروسات، تشفير القرص، صلاحيات محدودة'],
+        ['الهوية','تحقق بخطوتين، مدير كلمات سر، أقل صلاحية، مراجعة الحسابات'],
+        ['التطبيقات','تحديث المكتبات، مراجعة الكود، اختبار اختراق'],
+        ['البيانات','تشفير، نسخ احتياطي، تصنيف البيانات'],
+        ['الإنسان','تدريب وتوعية، اختبارات تصيّد، إجراءات واضحة']
+      ]}},
+      {h:'أهم خمس خطوات عملية لأي مؤسسة'},
+      {ol:[
+        'حدّث كل حاجة — أغلب الاختراقات بتستغل ثغرات قديمة معروفة',
+        'شغّل التحقق بخطوتين على كل حساب إداري',
+        'قلّل الصلاحيات: كل حد ياخد اللي محتاجه بس',
+        'خُد نسخ احتياطية منفصلة وجرّب استعادتها فعليًا',
+        'راقب السجلات — اللي مش متابع مش هيعرف إنه اتخترق'
+      ]},
+      {h:'التشفير: فكرة بسيطة'},
+      {p:'التشفير بيحوّل البيانات لشكل مش مفهوم لغير صاحب المفتاح. في النقل بنستخدم TLS (HTTPS)، وفي التخزين بنستخدم تشفير القرص أو تشفير الملفات. <b>الهاش</b> مختلف: بيحوّل البيانات لبصمة باتجاه واحد — مش بيترجع، وبيستخدم للتحقق من السلامة وكلمات السر.'},
+      {ex:{t:'مثال عملي',p:'موقع بيخزن كلمات السر كنص عادي = كارثة؛ لو اتخترق، كل الحسابات مكشوفة. الصح: تخزين الهاش مع ملح (Salt). وقت الدخول، النظام بيحسب هاش اللي كتبته ويقارنه — من غير ما يعرف الباسورد نفسه.'}},
+      {h:'الاستجابة للحوادث'},
+      {p:'لما يبان اختراق، الترتيب مهم: احتواء (اعزل الجهاز)، استئصال (شيل السبب)، استعادة (رجّع من نسخة نظيفة)، ودروس مستفادة (اغلق الثغرة). القفز على الاستعادة قبل الاحتواء بيرجّع الاختراق تاني.'},
+      {tip:'قاعدة عملية: أي نظام مايتمرش عليه تحديثات لسه بيتخترق بثغرات من سنة ٢٠١٧. التحديث أرخص وأسرع إجراء أمني موجود، وأكتر واحد بيتأجّل.'}
+    ],
+    quiz:[
+      {q:'الدفاع بالعمق معناه إيه؟',o:['أداة أمنية واحدة قوية','طبقات دفاع متعددة','حماية السيرفر بس','منع كل الترافيك'],a:1,why:'طبقات متعددة عشان فشل طبقة مايفتحش الباب كله.'},
+      {q:'ليه بنخزن الهاش بدل كلمة السر نفسها؟',o:['لأنه أسرع','لأنه مش ممكن يترجع لنص واضح','لأنه أصغر','لأنه مشفّر بمفتاح'],a:1,why:'الهاش باتجاه واحد؛ لو قاعدة البيانات اتخترقت، الباسوردات مش بتظهر.'},
+      {q:'أول خطوة في الاستجابة لحادث اختراق؟',o:['الاستعادة فورًا','احتواء الجهاز المصاب','إبلاغ الصحافة','تغيير كل الأجهزة'],a:1,why:'الاحتواء الأول عشان الاختراق ماينتشرش. بعدها استئصال ثم استعادة.'},
+      {q:'أرخص وأسرع إجراء أمني فعّال إيه؟',o:['شراء أجهزة جديدة','التحديثات المنتظمة','تغيير اسم الشبكة','زيادة عدد الموظفين'],a:1,why:'أغلب الاختراقات بتستغل ثغرات معروفة وليها تحديث متاح.'}
+    ]
+  }
+  ]
+}
+];
+
+/* ---------- helpers ---------- */
+const KEY = 'cyber-curriculum-v1';
+const THEME = 'cyber-curriculum-theme';
+const app = document.getElementById('app');
+const esc = s => String(s);
+
+let store = {done:{}, quiz:{}};
+try { const raw = localStorage.getItem(KEY); if (raw) store = Object.assign(store, JSON.parse(raw)); } catch(e){}
+store.done = store.done || {}; store.quiz = store.quiz || {};
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){} }
+
+const allLessons = [];
+UNITS.forEach(u => u.lessons.forEach((l, i) => allLessons.push({u, l, n:i+1})));
+
+function unitOf(id){ return UNITS.find(u => u.id === id); }
+function lessonOf(id){ return allLessons.find(x => x.l.id === id); }
+function unitDone(u){ return u.lessons.filter(l => store.done[l.id]).length; }
+function totalDone(){ return allLessons.filter(x => store.done[x.l.id]).length; }
+function totalMinutes(){ return allLessons.reduce((s,x) => s + (x.l.minutes||0), 0); }
+
+function updateTop(){
+  const total = allLessons.length || 1;
+  const pct = Math.round(totalDone() / total * 100);
+  document.getElementById('topPct').textContent = pct + '%';
+  document.getElementById('topBar').style.width = pct + '%';
+}
+
+function blockHTML(b){
+  if (b.p) return '<p>' + b.p + '</p>';
+  if (b.h) return '<h3>' + b.h + '</h3>';
+  if (b.ul) return '<ul>' + b.ul.map(i => '<li>' + i + '</li>').join('') + '</ul>';
+  if (b.ol) return '<ol>' + b.ol.map(i => '<li>' + i + '</li>').join('') + '</ol>';
+  if (b.code) return '<pre><code>' + b.code.replace(/</g,'&lt;') + '</code></pre>';
+  if (b.table) {
+    const head = '<tr>' + b.table.head.map(h => '<th>' + h + '</th>').join('') + '</tr>';
+    const rows = b.table.rows.map(r => '<tr>' + r.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('');
+    return '<div class="tbl"><table><thead>' + head + '</thead><tbody>' + rows + '</tbody></table></div>';
+  }
+  if (b.ex) return '<div class="box ex"><span class="bt">' + b.ex.t + '</span><p>' + b.ex.p + '</p></div>';
+  if (b.tip) return '<div class="box tip"><span class="bt">خد بالك</span><p>' + b.tip + '</p></div>';
+  if (b.note) return '<div class="box note"><span class="bt">ملاحظة</span><p>' + b.note + '</p></div>';
+  return '';
+}
+
+/* ---------- views ---------- */
+function viewHome(){
+  const unitsHTML = UNITS.map((u, i) => {
+    const done = unitDone(u);
+    const pct = Math.round(done / u.lessons.length * 100);
+    return '<a class="unit-card" href="#/u/' + u.id + '">' +
+      '<div class="uhead"><div class="unum">' + (i+1) + '</div><div><h2>' + u.title + '</h2>' +
+      '<p class="umeta">' + u.lessons.length + ' دروس · ' + done + ' من ' + u.lessons.length + ' مخلص</p></div></div>' +
+      '<p class="desc">' + u.desc + '</p>' +
+      '<div class="ubar"><i style="width:' + pct + '%"></i></div></a>';
+  }).join('');
+
+  app.innerHTML =
+    '<section class="hero">' +
+      '<span class="kicker"><i></i> منهج كامل بالعربي</span>' +
+      '<h1>منهج <span>الأمن السيبراني</span><br>من الصفر — دروس تقراها وتتعلم منها</h1>' +
+      '<p class="lead">شرح مبسّط بالعربي، أمثلة عملية، جداول، وأسئلة في آخر كل درس. علّم على الدرس اللي خلصته، والتقدم بيتحفظ على جهازك من غير تسجيل دخول.</p>' +
+      '<div class="stats">' +
+        '<div class="stat"><b>' + UNITS.length + '</b> وحدات</div>' +
+        '<div class="stat"><b>' + allLessons.length + '</b> درس</div>' +
+        '<div class="stat"><b>' + totalMinutes() + '</b> دقيقة قراءة</div>' +
+      '</div>' +
+    '</section>' +
+    '<div class="units">' + unitsHTML + '</div>' +
+    '<footer><div class="foot-row"><span>التقدم محفوظ على المتصفح ده بس.</span>' +
+    '<button class="reset" id="resetBtn" type="button">تصفير التقدم</button></div></footer>';
+
+  const rb = document.getElementById('resetBtn');
+  if (rb) rb.addEventListener('click', () => {
+    if (!confirm('هتمسح كل علامات التقدم وإجابات الأسئلة. متأكد؟')) return;
+    store = {done:{}, quiz:{}}; save(); render(); updateTop();
+  });
+  updateTop();
+}
+
+function viewUnit(uid){
+  const u = unitOf(uid);
+  if (!u) { location.hash = '#/'; return; }
+  const rows = u.lessons.map((l, i) => {
+    const done = !!store.done[l.id];
+    return '<li><a class="lesson-row' + (done ? ' done' : '') + '" href="#/l/' + l.id + '">' +
+      '<span class="ln">' + (done ? '✓' : (i+1)) + '</span>' +
+      '<span class="lt">' + l.title + '</span>' +
+      '<span class="lm">' + (l.minutes||10) + ' دقيقة</span></a></li>';
+  }).join('');
+
+  app.innerHTML =
+    '<div class="crumbs"><a href="#/">الرئيسية</a> › ' + u.title + '</div>' +
+    '<h2 class="page">' + u.title + '</h2>' +
+    '<p class="page-desc">' + u.desc + '</p>' +
+    '<ul class="lesson-list">' + rows + '</ul>' +
+    '<div class="lesson-nav"><a class="next" href="#/l/' + u.lessons[0].id + '"><small>ابدأ من هنا</small>الدرس الأول: ' + u.lessons[0].title + '</a></div>';
+  updateTop();
+}
+
+function viewLesson(lid){
+  const item = lessonOf(lid);
+  if (!item) { location.hash = '#/'; return; }
+  const {u, l} = item;
+  const idx = allLessons.findIndex(x => x.l.id === lid);
+  const prev = idx > 0 ? allLessons[idx-1] : null;
+  const next = idx < allLessons.length-1 ? allLessons[idx+1] : null;
+  const done = !!store.done[l.id];
+  const saved = store.quiz[l.id];
+
+  const body = (l.blocks||[]).map(blockHTML).join('');
+  const quizHTML = (l.quiz||[]).map((q, qi) =>
+    '<div class="quiz" data-qi="' + qi + '">' +
+      '<p class="q">' + (qi+1) + '. ' + q.q + '</p>' +
+      '<div class="opts">' + q.o.map((o, oi) =>
+        '<button class="opt" type="button" data-oi="' + oi + '">' + o + '</button>').join('') +
+      '</div><div class="fb"></div></div>').join('');
+
+  app.innerHTML =
+    '<div class="crumbs"><a href="#/">الرئيسية</a> › <a href="#/u/' + u.id + '">' + u.title + '</a> › الدرس ' + item.n + '</div>' +
+    '<div class="lesson-head">' +
+      '<span class="tag">' + u.title + ' · الدرس ' + item.n + ' من ' + u.lessons.length + '</span>' +
+      '<h1>' + l.title + '</h1>' +
+      '<div class="lm">' + (l.minutes||10) + ' دقيقة قراءة · ' + (l.quiz||[]).length + ' أسئلة</div>' +
+    '</div>' +
+    '<article>' + body + '</article>' +
+    (quizHTML ? '<section class="quiz-wrap"><h3>اختبر نفسك</h3><p class="qsub">جاوب وشوف التفسير على طول. الإجابات بتتحفظ مع تقدمك.</p>' + quizHTML + '</section>' : '') +
+    '<div class="done-bar"><span class="txt" id="doneTxt">' + (done ? 'الدرس ده متسجّل كمخلص.' : 'خلصت الدرس؟ سجّله عشان يظهر في تقدمك.') + '</span>' +
+      '<button class="btn primary' + (done ? ' on' : '') + '" id="doneBtn" type="button">' + (done ? 'مخلص ✓' : 'خلصت الدرس') + '</button></div>' +
+    '<div class="lesson-nav">' +
+      (prev ? '<a href="#/l/' + prev.l.id + '"><small>الدرس السابق</small>' + prev.l.title + '</a>' : '<a class="empty"></a>') +
+      (next ? '<a class="next" href="#/l/' + next.l.id + '"><small>الدرس التالي</small>' + next.l.title + '</a>' : '<a class="empty"></a>') +
+    '</div>';
+
+  /* quiz wiring */
+  app.querySelectorAll('.quiz').forEach(qEl => {
+    const qi = +qEl.dataset.qi;
+    const q = l.quiz[qi];
+    const opts = qEl.querySelectorAll('.opt');
+    const fb = qEl.querySelector('.fb');
+    const reveal = (picked) => {
+      opts.forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.a) b.classList.add('right');
+        if (i === picked && picked !== q.a) b.classList.add('wrong');
+      });
+      const ok = picked === q.a;
+      fb.className = 'fb show' + (ok ? '' : ' bad');
+      fb.innerHTML = '<b>' + (ok ? 'صح. ' : 'الإجابة الصح: ' + q.o[q.a] + '. ') + '</b>' + q.why;
+    };
+    // restore previous answer if saved
+    const prevAns = saved && saved.answers ? saved.answers[qi] : undefined;
+    if (prevAns !== undefined) reveal(prevAns);
+
+    opts.forEach((b, oi) => b.addEventListener('click', () => {
+      if (b.disabled) return;
+      reveal(oi);
+      const rec = store.quiz[l.id] || {answers:{}};
+      rec.answers = rec.answers || {};
+      rec.answers[qi] = oi;
+      let correct = 0;
+      (l.quiz||[]).forEach((qq, i) => { if (rec.answers[i] === qq.a) correct++; });
+      rec.correct = correct; rec.total = (l.quiz||[]).length;
+      store.quiz[l.id] = rec; save();
+    }));
+  });
+
+  /* done button */
+  const btn = document.getElementById('doneBtn');
+  btn.addEventListener('click', () => {
+    if (store.done[l.id]) { delete store.done[l.id]; }
+    else { store.done[l.id] = 1; }
+    save();
+    btn.classList.toggle('on', !!store.done[l.id]);
+    btn.textContent = store.done[l.id] ? 'مخلص ✓' : 'خلصت الدرس';
+    document.getElementById('doneTxt').textContent = store.done[l.id]
+      ? 'الدرس ده متسجّل كمخلص.'
+      : 'خلصت الدرس؟ سجّله عشان يظهر في تقدمك.';
+    updateTop();
+  });
+
+  updateTop();
+}
+
+/* ---------- router ---------- */
+function render(){
+  const h = location.hash.replace(/^#\/?/, '');
+  const parts = h.split('/').filter(Boolean);
+  if (parts[0] === 'u' && parts[1]) viewUnit(parts[1]);
+  else if (parts[0] === 'l' && parts[1]) viewLesson(parts[1]);
+  else viewHome();
+  window.scrollTo({top:0, behavior:'auto'});
+}
+
+window.addEventListener('hashchange', render);
+render();
+
+/* ---------- theme ---------- */
+(function(){
+  const root = document.documentElement;
+  const btn = document.getElementById('themeBtn');
+  function apply(t){
+    root.setAttribute('data-theme', t);
+    btn.textContent = t === 'light' ? 'ليلي' : 'نهاري';
+    const m = document.querySelector('meta[name=theme-color]');
+    if (m) m.setAttribute('content', t === 'light' ? '#f4f6fa' : '#0b1220');
+  }
+  let t = null;
+  try { t = localStorage.getItem(THEME); } catch(e){}
+  apply(t === 'light' ? 'light' : 'dark');
+  btn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    apply(next);
+    try { localStorage.setItem(THEME, next); } catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
