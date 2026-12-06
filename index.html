@@ -1016,8 +1016,9 @@ function blockHTML(b){
   if (b.ol) return '<ol>' + b.ol.map(i => '<li>' + i + '</li>').join('') + '</ol>';
   if (b.code) return '<pre><code>' + b.code.replace(/</g,'&lt;') + '</code></pre>';
   if (b.table) {
+    const cell = c => /[\u0600-\u06FF]/.test(c) ? c : '<span dir="ltr">' + c + '</span>';
     const head = '<tr>' + b.table.head.map(h => '<th>' + h + '</th>').join('') + '</tr>';
-    const rows = b.table.rows.map(r => '<tr>' + r.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('');
+    const rows = b.table.rows.map(r => '<tr>' + r.map(c => '<td>' + cell(c) + '</td>').join('') + '</tr>').join('');
     return '<div class="tbl"><table><thead>' + head + '</thead><tbody>' + rows + '</tbody></table></div>';
   }
   if (b.ex) return '<div class="box ex"><span class="bt">' + b.ex.t + '</span><p>' + b.ex.p + '</p></div>';
